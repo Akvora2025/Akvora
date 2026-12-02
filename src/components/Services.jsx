@@ -36,30 +36,12 @@ const Services = ({ isStandalonePage = false }) => {
   const location = useLocation();
   const prefersReducedMotion = useReducedMotion();
 
-  const [isSpread, setIsSpread] = useState(false);
-  const [layoutMode, setLayoutMode] = useState(() => {
-    if (typeof window === 'undefined') return 'desktop';
-    if (window.innerWidth >= 1024) return 'desktop';
-    if (window.innerWidth >= 768) return 'tablet';
-    return 'mobile';
-  });
+  const [isVisible, setIsVisible] = useState(false);
 
-  useEffect(() => {
-    const updateLayoutMode = () => {
-      if (window.innerWidth >= 1024) setLayoutMode('desktop');
-      else if (window.innerWidth >= 768) setLayoutMode('tablet');
-      else setLayoutMode('mobile');
-    };
-
-    updateLayoutMode();
-    window.addEventListener('resize', updateLayoutMode);
-    return () => window.removeEventListener('resize', updateLayoutMode);
-  }, []);
-
-  // Repeatable viewport observer: spreads on enter, resets to stack on exit
+  // Repeatable viewport observer: triggers falling cards on enter, resets on exit
   useEffect(() => {
     if (prefersReducedMotion) {
-      setIsSpread(true);
+      setIsVisible(true);
       return;
     }
 
@@ -68,13 +50,9 @@ const Services = ({ isStandalonePage = false }) => {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.intersectionRatio >= 0.18) {
-          setIsSpread(true);
-        } else if (entry.intersectionRatio <= 0.02) {
-          setIsSpread(false);
-        }
+        setIsVisible(entry.isIntersecting);
       },
-      { threshold: [0.02, 0.18] }
+      { threshold: 0.05 }
     );
 
     observer.observe(target);
@@ -93,45 +71,21 @@ const Services = ({ isStandalonePage = false }) => {
   const services = servicesData;
   const HeadingTag = isStandalonePage ? 'h1' : 'h2';
 
-  const getStackedPose = (index) => {
+  const getFallingPose = (index) => {
     if (prefersReducedMotion) {
-      return { x: 0, y: 0, rotateZ: 0, rotateY: 0, rotateX: 0, scale: 1 };
+      return { y: 0, rotateZ: 0, rotateX: 0, scale: 1, opacity: 1 };
     }
 
-    if (layoutMode === 'desktop') {
-      if (index >= 8) {
-        return index === 8
-          ? { x: '52%', y: 0, rotateZ: -2, rotateY: 5, rotateX: 0, scale: 0.97 }
-          : { x: '-52%', y: 10, rotateZ: 2, rotateY: -5, rotateX: 0, scale: 0.95 };
-      }
-
-      const desktopPoses = [
-        { x: '156%', y: 0, rotateZ: -4, rotateY: 8, rotateX: 0, scale: 0.98 },
-        { x: '52%', y: 10, rotateZ: -1.5, rotateY: 4, rotateX: 0, scale: 0.96 },
-        { x: '-52%', y: 20, rotateZ: 1.5, rotateY: -4, rotateX: 0, scale: 0.94 },
-        { x: '-156%', y: 30, rotateZ: 4, rotateY: -8, rotateX: 0, scale: 0.92 }
-      ];
-      return desktopPoses[index % 4];
-    }
-
-    if (layoutMode === 'tablet') {
-      return index % 2 === 0
-        ? { x: '52%', y: 0, rotateZ: -2.5, rotateY: 6, rotateX: 0, scale: 0.98 }
-        : { x: '-52%', y: 10, rotateZ: 2.5, rotateY: -6, rotateX: 0, scale: 0.96 };
-    }
-
-    // Mobile: vertical deck stack with zero horizontal overflow
     return {
-      x: 0,
-      y: -Math.min(index, 4) * 14,
-      rotateZ: index % 2 === 0 ? -1.5 : 1.5,
-      rotateY: 0,
-      rotateX: Math.max(1, 4 - Math.floor(index / 2)),
-      scale: Math.max(0.88, 0.98 - index * 0.015)
+      y: -70 - (index % 4) * 20,
+      rotateZ: index % 2 === 0 ? -5 : 5,
+      rotateX: 10,
+      scale: 0.94,
+      opacity: 0
     };
   };
 
-  const spreadPose = { x: 0, y: 0, rotateZ: 0, rotateY: 0, rotateX: 0, scale: 1 };
+  const settledPose = { y: 0, rotateZ: 0, rotateX: 0, scale: 1, opacity: 1 };
 
   return (
     <section
@@ -169,18 +123,17 @@ const Services = ({ isStandalonePage = false }) => {
           </p>
         </motion.div>
 
-        {/* Services 3D Stacked-to-Spread Grid */}
+        {/* Services Falling Cards Grid */}
         <div
           ref={gridRef}
           data-testid="services-cards-grid"
-          data-spread={isSpread ? 'true' : 'false'}
+          data-visible={isVisible ? 'true' : 'false'}
           style={{ perspective: '1400px' }}
           className="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8"
         >
           {services.map((service, index) => {
             const Icon = ICON_MAP[service.iconName] || Code2;
-            const targetPose = isSpread ? spreadPose : getStackedPose(index);
-            const zIndex = isSpread ? 10 + index : 100 - index * 5;
+            const targetPose = isVisible ? settledPose : getFallingPose(index);
             const accentGradient =
               index % 2 === 0 ? 'from-tech-blue to-blue-500' : 'from-cyan-400 to-teal-500';
 
@@ -188,28 +141,29 @@ const Services = ({ isStandalonePage = false }) => {
               <motion.div
                 key={service.slug}
                 data-testid={`service-card-${index}`}
-                initial={getStackedPose(index)}
+                initial={getFallingPose(index)}
                 animate={targetPose}
                 transition={
                   prefersReducedMotion
                     ? { duration: 0.15 }
-                    : {
-                        duration: 0.72,
-                        delay: isSpread ? index * 0.08 : (services.length - 1 - index) * 0.03,
-                        ease: [0.22, 1, 0.36, 1]
+                    : isVisible
+                    ? {
+                        type: 'spring',
+                        stiffness: 170,
+                        damping: 18,
+                        mass: 0.9,
+                        delay: index * 0.065
                       }
+                    : { duration: 0.2 }
                 }
                 style={{
-                  zIndex,
                   transformStyle: 'preserve-3d'
                 }}
                 className="group relative h-full"
               >
                 <Link
                   to={`/services/${service.slug}`}
-                  className={`relative overflow-hidden h-full flex items-start gap-3.5 bg-white rounded-2xl p-5 border border-gray-200/80 hover:border-tech-blue/40 ${
-                    isSpread ? 'shadow-sm hover:shadow-xl' : 'shadow-xl'
-                  } transition-shadow duration-300`}
+                  className="relative overflow-hidden h-full flex items-start gap-3.5 bg-white rounded-2xl p-5 border border-gray-200/80 hover:border-tech-blue/40 shadow-sm hover:shadow-xl transition-shadow duration-300"
                 >
                   {/* Left accent bar */}
                   <span
