@@ -284,6 +284,54 @@ function App({ initialSection }) {
           description:
             'Interactive learning sessions, expert talks, and personalized career guidance to help students and professionals achieve their goals.',
           provider: { '@type': 'Organization', name: 'Akvora', url: SITE_URL }
+        },
+        {
+          '@type': 'Service',
+          position: 5,
+          name: 'Web Applications',
+          description:
+            'Custom, responsive websites and web platforms that streamline business operations and improve customer experience.',
+          provider: { '@type': 'Organization', name: 'Akvora', url: SITE_URL }
+        },
+        {
+          '@type': 'Service',
+          position: 6,
+          name: 'Mobile Apps',
+          description:
+            'Android and iOS apps that let customers access services and connect with the business on the go.',
+          provider: { '@type': 'Organization', name: 'Akvora', url: SITE_URL }
+        },
+        {
+          '@type': 'Service',
+          position: 7,
+          name: 'Google Indexing',
+          description:
+            'Technical setup and indexing improvements that help eligible website pages appear in Google Search.',
+          provider: { '@type': 'Organization', name: 'Akvora', url: SITE_URL }
+        },
+        {
+          '@type': 'Service',
+          position: 8,
+          name: 'Google Business Profile Setup',
+          description:
+            'Create and optimize a business profile so local customers can discover business information, location, hours and contact details on Google.',
+          provider: { '@type': 'Organization', name: 'Akvora', url: SITE_URL }
+        },
+        {
+          '@type': 'Service',
+          position: 9,
+          name: 'SEO',
+          description:
+            'Improve website structure, content and search visibility to attract relevant organic traffic over time.',
+          provider: { '@type': 'Organization', name: 'Akvora', url: SITE_URL }
+        },
+        {
+          '@type': 'Service',
+          position: 10,
+          name: 'Portfolio Websites',
+          description:
+            'Professional personal or business portfolios that showcase work, skills, projects and build credibility.',
+          provider: { '@type': 'Organization', name: 'Akvora', url: SITE_URL }
         }
       ]
     }

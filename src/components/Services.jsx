@@ -1,7 +1,19 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { useRef, useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { Code2, Bot, Cloud, CheckCircle2, GraduationCap, ArrowRight } from 'lucide-react';
+import {
+  Code2,
+  Bot,
+  Cloud,
+  GraduationCap,
+  Laptop,
+  Smartphone,
+  Search,
+  Store,
+  TrendingUp,
+  LayoutTemplate,
+  ArrowRight
+} from 'lucide-react';
 
 const Services = () => {
   const sectionRef = useRef(null);
@@ -68,58 +80,52 @@ const Services = () => {
     {
       icon: Code2,
       title: 'Full-Stack Development',
-      description: 'Responsive, scalable, and custom web & mobile applications tailored to your business needs.',
-      features: [
-        'Custom Web Applications',
-        'Mobile App Development',
-        'API Development & Integration',
-        'Database Design & Optimization',
-        'Progressive Web Apps (PWA)'
-      ],
-      color: 'from-tech-blue to-blue-600',
-      bgColor: 'from-tech-blue/5 to-blue-50'
+      description: 'Responsive, scalable, and custom web & mobile applications tailored to your business needs.'
     },
     {
       icon: Bot,
       title: 'AI Integration',
-      description: 'Intelligent automation, chatbots, and data-driven insights for better business decisions.',
-      features: [
-        'AI-Powered Chatbots',
-        'Machine Learning Models',
-        'Data Analytics & Insights',
-        'Process Automation',
-        'Natural Language Processing'
-      ],
-      color: 'from-tech-purple to-purple-600',
-      bgColor: 'from-tech-purple/5 to-purple-50'
+      description: 'Intelligent automation, chatbots, and data-driven insights for better business decisions.'
     },
     {
       icon: Cloud,
       title: 'Deployment & Cloud',
-      description: 'Fast, secure, and scalable cloud infrastructure with CI/CD pipelines for seamless deployment.',
-      features: [
-        'Cloud Infrastructure Setup',
-        'CI/CD Pipeline Implementation',
-        'Container Orchestration',
-        'Performance Monitoring',
-        'Security & Compliance'
-      ],
-      color: 'from-tech-green to-green-600',
-      bgColor: 'from-tech-green/5 to-green-50'
+      description: 'Fast, secure, and scalable cloud infrastructure with CI/CD pipelines for seamless deployment.'
     },
     {
       icon: GraduationCap,
       title: 'Webinars, Seminars & Career Guidance',
-      description: 'Interactive learning sessions, expert talks, and personalized career guidance to help students and professionals achieve their goals.',
-      features: [
-        'Expert-Led Webinars',
-        'Interactive Seminars',
-        'Career Counseling & Mentorship',
-        'Skill Development Guidance',
-        'Industry Insights & Trends'
-      ],
-      color: 'from-orange-500 to-red-600',
-      bgColor: 'from-orange-50 to-red-50'
+      description: 'Interactive learning sessions, expert talks, and personalized career guidance to help students and professionals achieve their goals.'
+    },
+    {
+      icon: Laptop,
+      title: 'Web Applications',
+      description: 'Custom, responsive websites and web platforms that streamline business operations and improve customer experience.'
+    },
+    {
+      icon: Smartphone,
+      title: 'Mobile Apps',
+      description: 'Android and iOS apps that let customers access services and connect with the business on the go.'
+    },
+    {
+      icon: Search,
+      title: 'Google Indexing',
+      description: 'Technical setup and indexing improvements that help eligible website pages appear in Google Search.'
+    },
+    {
+      icon: Store,
+      title: 'Google Business Profile Setup',
+      description: 'Create and optimize a business profile so local customers can discover business information, location, hours and contact details on Google.'
+    },
+    {
+      icon: TrendingUp,
+      title: 'SEO',
+      description: 'Improve website structure, content and search visibility to attract relevant organic traffic over time.'
+    },
+    {
+      icon: LayoutTemplate,
+      title: 'Portfolio Websites',
+      description: 'Professional personal or business portfolios that showcase work, skills, projects and build credibility.'
     }
   ];
 
@@ -129,33 +135,36 @@ const Services = () => {
     }
 
     if (layoutMode === 'desktop') {
+      if (index >= 8) {
+        return index === 8
+          ? { x: '52%', y: 0, rotateZ: -2, rotateY: 5, rotateX: 0, scale: 0.97 }
+          : { x: '-52%', y: 10, rotateZ: 2, rotateY: -5, rotateX: 0, scale: 0.95 };
+      }
+
       const desktopPoses = [
         { x: '156%', y: 0, rotateZ: -4, rotateY: 8, rotateX: 0, scale: 0.98 },
         { x: '52%', y: 10, rotateZ: -1.5, rotateY: 4, rotateX: 0, scale: 0.96 },
         { x: '-52%', y: 20, rotateZ: 1.5, rotateY: -4, rotateX: 0, scale: 0.94 },
         { x: '-156%', y: 30, rotateZ: 4, rotateY: -8, rotateX: 0, scale: 0.92 }
       ];
-      return desktopPoses[index];
+      return desktopPoses[index % 4];
     }
 
     if (layoutMode === 'tablet') {
-      const tabletPoses = [
-        { x: '52%', y: '52%', rotateZ: -3, rotateY: 6, rotateX: 0, scale: 0.98 },
-        { x: '-52%', y: '52%', rotateZ: -1, rotateY: -6, rotateX: 0, scale: 0.96 },
-        { x: '52%', y: '-52%', rotateZ: 1.5, rotateY: 6, rotateX: 0, scale: 0.94 },
-        { x: '-52%', y: '-52%', rotateZ: 3, rotateY: -6, rotateX: 0, scale: 0.92 }
-      ];
-      return tabletPoses[index];
+      return index % 2 === 0
+        ? { x: '52%', y: 0, rotateZ: -2.5, rotateY: 6, rotateX: 0, scale: 0.98 }
+        : { x: '-52%', y: 10, rotateZ: 2.5, rotateY: -6, rotateX: 0, scale: 0.96 };
     }
 
     // Mobile: vertical deck stack with zero horizontal overflow
-    const mobilePoses = [
-      { x: 0, y: 0, rotateZ: -1.5, rotateY: 0, rotateX: 4, scale: 0.98 },
-      { x: 0, y: -24, rotateZ: 1, rotateY: 0, rotateX: 3, scale: 0.95 },
-      { x: 0, y: -48, rotateZ: -1, rotateY: 0, rotateX: 2, scale: 0.92 },
-      { x: 0, y: -72, rotateZ: 1.5, rotateY: 0, rotateX: 1, scale: 0.89 }
-    ];
-    return mobilePoses[index];
+    return {
+      x: 0,
+      y: -Math.min(index, 4) * 14,
+      rotateZ: index % 2 === 0 ? -1.5 : 1.5,
+      rotateY: 0,
+      rotateX: Math.max(1, 4 - Math.floor(index / 2)),
+      scale: Math.max(0.88, 0.98 - index * 0.015)
+    };
   };
 
   const spreadPose = { x: 0, y: 0, rotateZ: 0, rotateY: 0, rotateX: 0, scale: 1 };
@@ -207,7 +216,9 @@ const Services = () => {
           {services.map((service, index) => {
             const Icon = service.icon;
             const targetPose = isSpread ? spreadPose : getStackedPose(index);
-            const zIndex = isSpread ? 10 + index : 40 - index * 10;
+            const zIndex = isSpread ? 10 + index : 100 - index * 5;
+            const accentGradient =
+              index % 2 === 0 ? 'from-tech-blue to-blue-500' : 'from-cyan-400 to-teal-500';
 
             return (
               <motion.div
@@ -220,7 +231,7 @@ const Services = () => {
                     ? { duration: 0.15 }
                     : {
                         duration: 0.72,
-                        delay: isSpread ? index * 0.18 : (services.length - 1 - index) * 0.05,
+                        delay: isSpread ? index * 0.08 : (services.length - 1 - index) * 0.03,
                         ease: [0.22, 1, 0.36, 1]
                       }
                 }
@@ -231,36 +242,31 @@ const Services = () => {
                 className="group relative h-full"
               >
                 <div
-                  className={`h-full flex flex-col bg-gradient-to-br ${service.bgColor} bg-white rounded-2xl p-5 border border-gray-200/70 hover:border-gray-300/70 ${
+                  className={`relative overflow-hidden h-full flex items-start gap-3.5 bg-white rounded-2xl p-5 border border-gray-200/80 hover:border-gray-300 ${
                     isSpread ? 'shadow-sm hover:shadow-xl' : 'shadow-xl'
                   } transition-shadow duration-300`}
                 >
+                  {/* Left accent bar */}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute left-0 top-3 bottom-3 w-1 rounded-r-full bg-gradient-to-b ${accentGradient}`}
+                  />
+
                   {/* Icon */}
-                  <div
-                    className={`w-11 h-11 bg-gradient-to-br ${service.color} rounded-xl flex items-center justify-center mb-3.5 group-hover:scale-110 transition-transform duration-300 shadow-md`}
-                  >
-                    <Icon className="w-6 h-6 text-white" />
+                  <div className="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform duration-300">
+                    <Icon className="w-6 h-6 text-tech-blue" strokeWidth={1.9} />
                   </div>
 
-                  {/* Title */}
-                  <h3 className="text-base lg:text-lg font-bold mb-2 text-gray-900 group-hover:text-gray-800 transition-colors duration-300">
-                    {service.title}
-                  </h3>
+                  {/* Content */}
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-base lg:text-lg font-bold mb-1.5 text-gray-900 group-hover:text-gray-800 transition-colors duration-300 leading-snug">
+                      {service.title}
+                    </h3>
 
-                  {/* Description */}
-                  <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mb-3.5">
-                    {service.description}
-                  </p>
-
-                  {/* Features */}
-                  <ul className="space-y-1.5 mt-auto">
-                    {service.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-start text-xs text-gray-700">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
-                        <span className="leading-snug">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
+                    <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                      {service.description}
+                    </p>
+                  </div>
 
                   {/* Hover gradient overlay */}
                   <div className="absolute inset-0 bg-gradient-to-br from-white/0 via-white/5 to-white/10 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
