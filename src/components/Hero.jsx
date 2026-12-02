@@ -4,7 +4,7 @@ import { ArrowRight, Sparkles, Zap, Cloud } from 'lucide-react';
 
 const Hero = () => {
   return (
-    <section id="home" className="min-h-[calc(100dvh-var(--header-height))] flex items-center justify-center relative overflow-hidden bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 pt-[calc(var(--header-height)+1.25rem)] pb-12">
+    <section id="home" className="min-h-[calc(100dvh-var(--header-height))] flex items-center justify-center relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50/60 pt-[calc(var(--header-height)+1.25rem)] pb-12">
       {/* Background decorative elements */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-tech-blue/20 to-tech-purple/20 rounded-full blur-3xl animate-float"></div>

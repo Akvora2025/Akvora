@@ -36,8 +36,8 @@ export const foundersData = [
     image: '/images/aravind.jpeg',
     linkedin: 'https://www.linkedin.com/in/aravind-aravind/',
     github: 'https://github.com/Aravind419',
-    gradient: 'from-tech-green to-green-800',
-    pageGradient: 'from-tech-blue to-blue-600',
+    gradient: 'from-blue-700 to-slate-900',
+    pageGradient: 'from-blue-700 to-slate-900',
     isCEO: true
   },
   {
@@ -59,8 +59,8 @@ export const foundersData = [
     image: '/images/karthik.jpg',
     linkedin: 'https://www.linkedin.com/in/karthik-k-573459278',
     github: 'https://github.com/Karthik0484',
-    gradient: 'from-tech-purple to-purple-600',
-    pageGradient: 'from-tech-purple to-purple-600',
+    gradient: 'from-sky-600 to-blue-800',
+    pageGradient: 'from-sky-600 to-blue-800',
     isCEO: false
   }
 ];

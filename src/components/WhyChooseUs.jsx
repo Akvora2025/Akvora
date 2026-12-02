@@ -32,7 +32,7 @@ const WhyChooseUs = () => {
       icon: Rocket,
       title: 'End-to-End Tech Solutions',
       description: 'From initial concept to final deployment, we handle every aspect of your technology needs with comprehensive, integrated solutions.',
-      color: 'from-tech-blue to-blue-600',
+      color: 'from-blue-700 to-slate-900',
       stats: '360°',
       statsLabel: 'Complete Coverage'
     },
@@ -40,7 +40,7 @@ const WhyChooseUs = () => {
       icon: Bot,
       title: 'AI-Powered Innovation',
       description: 'Leverage cutting-edge artificial intelligence and machine learning to automate processes and gain intelligent insights.',
-      color: 'from-tech-purple to-purple-600',
+      color: 'from-sky-600 to-blue-700',
       stats: '3x',
       statsLabel: 'Faster Processing'
     },
@@ -48,7 +48,7 @@ const WhyChooseUs = () => {
       icon: Cloud,
       title: 'Reliable Deployment & Support',
       description: 'Secure, scalable cloud infrastructure with 24/7 monitoring and support to ensure your applications run smoothly.',
-      color: 'from-tech-green to-green-600',
+      color: 'from-teal-600 to-emerald-700',
       stats: '99.9%',
       statsLabel: 'Uptime Guarantee'
     },
@@ -56,7 +56,7 @@ const WhyChooseUs = () => {
       icon: Zap,
       title: 'Fast Delivery with Agile Approach',
       description: 'Our agile methodology ensures rapid development cycles with continuous feedback and iterative improvements.',
-      color: 'from-orange-500 to-red-500',
+      color: 'from-slate-700 to-slate-900',
       stats: '50%',
       statsLabel: 'Faster Delivery'
     }

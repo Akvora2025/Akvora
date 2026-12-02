@@ -3,11 +3,11 @@
 @import "tailwindcss";
 
 @theme {
-  --color-tech-blue: #0066CC;
-  --color-tech-purple: #6B46C1;
-  --color-tech-green: #10B981;
-  --color-neon-green: #00FF88;
-  --color-neon-purple: #8B5CF6;
+  --color-tech-blue: #1D4ED8;
+  --color-tech-purple: #0F172A;
+  --color-tech-green: #0D9488;
+  --color-neon-green: #38BDF8;
+  --color-neon-purple: #0284C7;
 
   --font-family-sans: Inter, system-ui, -apple-system, sans-serif;
 
@@ -31,8 +31,8 @@
 }
 
 @keyframes glow {
-  0% { box-shadow: 0 0 5px #00FF88, 0 0 10px #00FF88, 0 0 15px #00FF88; }
-  100% { box-shadow: 0 0 10px #00FF88, 0 0 20px #00FF88, 0 0 30px #00FF88; }
+  0% { box-shadow: 0 0 6px rgba(29, 78, 216, 0.25), 0 0 12px rgba(2, 132, 199, 0.15); }
+  100% { box-shadow: 0 0 12px rgba(29, 78, 216, 0.4), 0 0 24px rgba(2, 132, 199, 0.25); }
 }
 
 * {
@@ -47,7 +47,7 @@ body {
   margin: 0;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   line-height: 1.6;
-  color: #1a1a1a;
+  color: #0F172A;
   background-color: #ffffff;
   overflow-x: hidden;
 }
@@ -58,38 +58,24 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: #f1f5f9;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, #0066CC, #6B46C1);
+  background: linear-gradient(135deg, #1D4ED8, #0F172A);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(135deg, #0052A3, #553C9A);
+  background: linear-gradient(135deg, #1E40AF, #020617);
 }
 
 /* Gradient text utility */
 .gradient-text {
-  background: linear-gradient(135deg, #0066CC, #6B46C1, #10B981);
+  background: linear-gradient(135deg, #0F172A 0%, #1D4ED8 60%, #0284C7 100%);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  background-size: 200% 200%;
-  animation: gradient 3s ease infinite;
-}
-
-@keyframes gradient {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
 }
 
 /* Glass morphism effect */
@@ -100,12 +86,12 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-/* Neon glow effect */
+/* Subtle elevation shadow */
 .neon-glow {
-  box-shadow: 0 0 10px rgba(0, 255, 136, 0.3), 0 0 20px rgba(0, 255, 136, 0.2);
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.22);
   transition: box-shadow 0.3s ease;
 }
 
 .neon-glow:hover {
-  box-shadow: 0 0 20px rgba(0, 255, 136, 0.5), 0 0 40px rgba(0, 255, 136, 0.3);
+  box-shadow: 0 8px 24px rgba(29, 78, 216, 0.32);
 }
