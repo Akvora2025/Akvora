@@ -66,7 +66,7 @@ const About = () => {
           className="text-center mb-10 lg:mb-12"
         >
           <motion.div variants={itemVariants} className="mb-3">
-            <span className="inline-block bg-gradient-to-r from-tech-blue to-tech-purple text-white px-5 mt-5 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
+            <span className="inline-block bg-gradient-to-r from-tech-blue to-tech-purple text-white px-5 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
               About Akvora
             </span>
           </motion.div>

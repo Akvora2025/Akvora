@@ -4,7 +4,6 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { foundersData } from '../data/founders';
 import FounderCard from './FounderCard';
-import FallingCard from './FallingCard';
 
 const Founders = () => {
   const ref = useRef(null);
@@ -55,17 +54,10 @@ const Founders = () => {
           </p>
         </motion.div>
 
-        {/* Founders Falling + 3D Flip Grid */}
+        {/* Founders 3D Flip Grid */}
         <div className="grid md:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto mb-10">
-          {foundersData.map((founder, index) => (
-            <FallingCard
-              key={founder.slug}
-              testId={`founder-falling-${founder.slug}`}
-              delay={index * 0.08}
-              className="h-full"
-            >
-              <FounderCard founder={founder} headingTag="h3" />
-            </FallingCard>
+          {foundersData.map((founder) => (
+            <FounderCard key={founder.slug} founder={founder} headingTag="h3" />
           ))}
         </div>
 
