@@ -67,10 +67,11 @@ const FounderProfilePage = ({ founderSlug }) => {
   return (
     <div className="App bg-white min-h-screen flex flex-col">
       <SEO
-        title={`${founder.name} | ${founder.role} of Akvora`}
-        description={`${founder.name} is ${founder.role} of Akvora. ${founder.bio}`}
+        title={`${founder.name} | ${founder.role} at Akvora Technology Solutions`}
+        description={`${founder.name} is ${founder.role} at Akvora Technology Solutions in Hosur. ${founder.bio}`}
         keywords={`${founder.name}, ${founder.name} Akvora, Akvora ${founder.role}, Akvora Founders, ${founder.knowsAbout.join(', ')}`}
         image={imageUrl}
+        ogType="profile"
         url={`/founders/${founder.slug}`}
         structuredData={structuredData}
       />

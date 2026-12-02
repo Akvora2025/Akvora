@@ -52,11 +52,11 @@ const Header = ({ activeSection, setActiveSection, isTransitioning }) => {
               to="/"
               className="text-2xl lg:text-3xl font-bold gradient-text cursor-pointer whitespace-nowrap flex items-center justify-center">
               <img
-                // The path starts from the public directory.
-                // So, it's '/images/' followed by your image file name.
                 src="/transpareny_logo.png"
-                alt="Transparent Akvora Logo" // IMPORTANT: Provide descriptive alt text
-                className="h-11 w-auto inline-block align-top mr-3.5 text-2xl lg:text-3xl" // Adjust these Tailwind CSS classes for sizing as needed
+                alt="Akvora Technology Solutions Logo"
+                width="44"
+                height="44"
+                className="h-11 w-auto inline-block align-top mr-3.5 text-2xl lg:text-3xl"
               />
               <span>Akvora</span>
              
@@ -116,7 +116,10 @@ const Header = ({ activeSection, setActiveSection, isTransitioning }) => {
           {/* Mobile menu button */}
           <div className="lg:hidden">
             <button
+              type="button"
               onClick={() => setIsOpen(!isOpen)}
+              aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isOpen}
               className="text-gray-700 hover:text-tech-blue transition-colors duration-300">
               {isOpen ? <X size={24} /> : <Menu size={24} />}
             </button>

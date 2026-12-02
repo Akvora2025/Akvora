@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { useRef, useState, useEffect } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import {
   Code2,
   Bot,
@@ -14,8 +14,22 @@ import {
   LayoutTemplate,
   ArrowRight
 } from 'lucide-react';
+import { servicesData } from '../data/services';
 
-const Services = () => {
+const ICON_MAP = {
+  Code2,
+  Bot,
+  Cloud,
+  GraduationCap,
+  Laptop,
+  Smartphone,
+  Search,
+  Store,
+  TrendingUp,
+  LayoutTemplate
+};
+
+const Services = ({ isStandalonePage = false }) => {
   const sectionRef = useRef(null);
   const gridRef = useRef(null);
   const navigate = useNavigate();
@@ -76,58 +90,8 @@ const Services = () => {
     navigate('/contact');
   };
 
-  const services = [
-    {
-      icon: Code2,
-      title: 'Full-Stack Development',
-      description: 'Responsive, scalable, and custom web & mobile applications tailored to your business needs.'
-    },
-    {
-      icon: Bot,
-      title: 'AI Integration',
-      description: 'Intelligent automation, chatbots, and data-driven insights for better business decisions.'
-    },
-    {
-      icon: Cloud,
-      title: 'Deployment & Cloud',
-      description: 'Fast, secure, and scalable cloud infrastructure with CI/CD pipelines for seamless deployment.'
-    },
-    {
-      icon: GraduationCap,
-      title: 'Webinars, Seminars & Career Guidance',
-      description: 'Interactive learning sessions, expert talks, and personalized career guidance to help students and professionals achieve their goals.'
-    },
-    {
-      icon: Laptop,
-      title: 'Web Applications',
-      description: 'Custom, responsive websites and web platforms that streamline business operations and improve customer experience.'
-    },
-    {
-      icon: Smartphone,
-      title: 'Mobile Apps',
-      description: 'Android and iOS apps that let customers access services and connect with the business on the go.'
-    },
-    {
-      icon: Search,
-      title: 'Google Indexing',
-      description: 'Technical setup and indexing improvements that help eligible website pages appear in Google Search.'
-    },
-    {
-      icon: Store,
-      title: 'Google Business Profile Setup',
-      description: 'Create and optimize a business profile so local customers can discover business information, location, hours and contact details on Google.'
-    },
-    {
-      icon: TrendingUp,
-      title: 'SEO',
-      description: 'Improve website structure, content and search visibility to attract relevant organic traffic over time.'
-    },
-    {
-      icon: LayoutTemplate,
-      title: 'Portfolio Websites',
-      description: 'Professional personal or business portfolios that showcase work, skills, projects and build credibility.'
-    }
-  ];
+  const services = servicesData;
+  const HeadingTag = isStandalonePage ? 'h1' : 'h2';
 
   const getStackedPose = (index) => {
     if (prefersReducedMotion) {
@@ -196,12 +160,12 @@ const Services = () => {
             </span>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl font-bold mb-2">
+          <HeadingTag className="text-2xl sm:text-3xl font-bold mb-2">
             Complete <span className="gradient-text">Tech Solutions</span>
-          </h2>
+          </HeadingTag>
 
           <p className="text-sm sm:text-base text-gray-600 max-w-2xl mx-auto leading-relaxed">
-            From concept to deployment, we provide end-to-end technology solutions that drive business growth and innovation.
+            From concept to deployment in Hosur and Bangalore, we provide end-to-end technology solutions that drive business growth and innovation.
           </p>
         </motion.div>
 
@@ -214,7 +178,7 @@ const Services = () => {
           className="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8"
         >
           {services.map((service, index) => {
-            const Icon = service.icon;
+            const Icon = ICON_MAP[service.iconName] || Code2;
             const targetPose = isSpread ? spreadPose : getStackedPose(index);
             const zIndex = isSpread ? 10 + index : 100 - index * 5;
             const accentGradient =
@@ -222,7 +186,7 @@ const Services = () => {
 
             return (
               <motion.div
-                key={service.title}
+                key={service.slug}
                 data-testid={`service-card-${index}`}
                 initial={getStackedPose(index)}
                 animate={targetPose}
@@ -241,8 +205,9 @@ const Services = () => {
                 }}
                 className="group relative h-full"
               >
-                <div
-                  className={`relative overflow-hidden h-full flex items-start gap-3.5 bg-white rounded-2xl p-5 border border-gray-200/80 hover:border-gray-300 ${
+                <Link
+                  to={`/services/${service.slug}`}
+                  className={`relative overflow-hidden h-full flex items-start gap-3.5 bg-white rounded-2xl p-5 border border-gray-200/80 hover:border-tech-blue/40 ${
                     isSpread ? 'shadow-sm hover:shadow-xl' : 'shadow-xl'
                   } transition-shadow duration-300`}
                 >
@@ -259,18 +224,18 @@ const Services = () => {
 
                   {/* Content */}
                   <div className="min-w-0 flex-1">
-                    <h3 className="text-base lg:text-lg font-bold mb-1.5 text-gray-900 group-hover:text-gray-800 transition-colors duration-300 leading-snug">
+                    <h3 className="text-base lg:text-lg font-bold mb-1.5 text-gray-900 group-hover:text-tech-blue transition-colors duration-300 leading-snug">
                       {service.title}
                     </h3>
 
                     <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                      {service.description}
+                      {service.shortDescription}
                     </p>
                   </div>
 
                   {/* Hover gradient overlay */}
                   <div className="absolute inset-0 bg-gradient-to-br from-white/0 via-white/5 to-white/10 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
-                </div>
+                </Link>
               </motion.div>
             );
           })}

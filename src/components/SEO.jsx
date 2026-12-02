@@ -3,10 +3,11 @@ import { useLocation } from 'react-router-dom';
 import { SITE_URL } from '../data/founders';
 
 const SEO = ({
-  title = 'Akvora | Technology Solutions, AI Integration & Software Development',
-  description = 'Akvora delivers modern technology solutions, full-stack development, AI integration, cloud deployment and technical education for businesses and professionals.',
-  keywords = 'akvora, akvora technologies, akvora technology solutions, full-stack development, ai integration, cloud deployment, aravind k, karthik k',
+  title = 'Akvora | Technology Solutions, AI & Software Development in Hosur',
+  description = 'Akvora Technology Solutions in Hosur delivers full-stack development, AI integration, cloud deployment, web & mobile apps, and SEO services. Request a free consultation.',
+  keywords = 'akvora, akvora technology solutions, akvora technologies, akvora hosur, technology company in hosur, web development company in hosur, ai integration services hosur, seo services hosur',
   image = `${SITE_URL}/transpareny_logo.png`,
+  ogType = 'website',
   url = '',
   robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
   structuredData = null
@@ -15,7 +16,8 @@ const SEO = ({
 
   useEffect(() => {
     const resolvedPath = url !== '' ? url : location.pathname;
-    const canonicalUrl = `${SITE_URL}${resolvedPath === '/' ? '/' : resolvedPath}`;
+    const normalizedPath = resolvedPath === '/' ? '/' : resolvedPath.replace(/\/+$/, '');
+    const canonicalUrl = `${SITE_URL}${normalizedPath}`;
 
     document.title = title;
 
@@ -29,15 +31,16 @@ const SEO = ({
     setMeta('meta[name="keywords"]', 'content', keywords);
     setMeta('meta[name="robots"]', 'content', robots);
 
+    setMeta('meta[property="og:type"]', 'content', ogType);
     setMeta('meta[property="og:title"]', 'content', title);
     setMeta('meta[property="og:description"]', 'content', description);
     setMeta('meta[property="og:image"]', 'content', image);
     setMeta('meta[property="og:url"]', 'content', canonicalUrl);
 
-    setMeta('meta[property="twitter:title"]', 'content', title);
-    setMeta('meta[property="twitter:description"]', 'content', description);
-    setMeta('meta[property="twitter:image"]', 'content', image);
-    setMeta('meta[property="twitter:url"]', 'content', canonicalUrl);
+    setMeta('meta[name="twitter:title"]', 'content', title);
+    setMeta('meta[name="twitter:description"]', 'content', description);
+    setMeta('meta[name="twitter:image"]', 'content', image);
+    setMeta('meta[name="twitter:url"]', 'content', canonicalUrl);
 
     setMeta('link[rel="canonical"]', 'href', canonicalUrl);
 
@@ -57,7 +60,7 @@ const SEO = ({
         document.head.appendChild(script);
       });
     }
-  }, [title, description, keywords, image, url, robots, location.pathname, structuredData]);
+  }, [title, description, keywords, image, ogType, url, robots, location.pathname, structuredData]);
 
   return null;
 };

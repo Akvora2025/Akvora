@@ -11,9 +11,10 @@ import CallToAction from './components/CallToAction';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import SEO from './components/SEO';
-import { foundersData, SITE_URL } from './data/founders';
+import { foundersData, SITE_URL, BRAND_NAME, BRAND_FULL_NAME, COMPANY_LOCATION } from './data/founders';
+import { servicesData } from './data/services';
 
-function App({ initialSection }) {
+function App({ initialSection, isNotFound = false }) {
   const location = useLocation();
 
   const getDefaultSection = () => {
@@ -95,33 +96,35 @@ function App({ initialSection }) {
 
   const seoBySection = {
     home: {
-      title: 'Akvora | Technology Solutions, AI Integration & Software Development',
+      title: 'Akvora | Technology Solutions, AI & Software Development in Hosur',
       description:
-        'Akvora delivers modern technology solutions, full-stack development, AI integration, cloud deployment and technical education for businesses and professionals.',
+        'Akvora Technology Solutions in Hosur delivers full-stack development, AI integration, cloud deployment, web & mobile apps, and SEO services. Request a free consultation.',
       keywords:
-        'akvora, akvora technologies, akvora technology solutions, akvora software development, akvora ai solutions, akvora web development, akvora cloud solutions, aravind k, karthik k',
+        'akvora, akvora technology solutions, akvora technologies, akvora hosur, technology company in hosur, web development company in hosur, ai integration services hosur, seo services hosur, software development bangalore',
       url: '/'
     },
     about: {
-      title: 'About Akvora | Mission, Values & Technology Leadership',
+      title: 'About Akvora | Technology Solutions Company in Hosur & Bangalore',
       description:
-        'Learn about Akvora, a technology solutions company bridging innovation and execution with scalable full-stack, AI, and cloud solutions.',
-      keywords: 'about akvora, akvora technology solutions, akvora mission, akvora company',
+        'Learn about Akvora Technology Solutions in Hosur, Tamil Nadu. We bridge innovation and execution with full-stack, AI, cloud, and SEO services for growing businesses.',
+      keywords:
+        'about akvora, akvora technology solutions, technology company in hosur, it company in hosur, akvora mission',
       url: '/about'
     },
     services: {
-      title: 'Services | Full-Stack Development, AI Integration & Cloud — Akvora',
+      title: 'IT & Software Services in Hosur | Web, Mobile, AI & SEO – Akvora',
       description:
-        'Explore Akvora services: Full-Stack Development, AI Integration, Deployment & Cloud infrastructure, and Webinars, Seminars & Career Guidance.',
+        'Explore all 10 Akvora services: Full-Stack Development, AI Integration, Cloud Deployment, Web & Mobile Apps, SEO, Google Indexing, Google Business Profile Setup, and Portfolio Websites.',
       keywords:
-        'akvora services, full-stack development, ai integration, cloud deployment, webinars seminars career guidance',
+        'akvora services, web development company in hosur, ai development services hosur, mobile app development hosur, seo services hosur, cloud deployment services',
       url: '/services'
     },
     contact: {
-      title: 'Contact Akvora | Start Your Technology Project',
+      title: 'Contact Akvora | Technology Solutions in Hosur & Bangalore',
       description:
-        'Get in touch with Akvora for full-stack development, AI integration, cloud deployment, or technical mentorship. Reach us via form, email, or phone.',
-      keywords: 'contact akvora, akvora email, akvora phone, start project akvora',
+        'Contact Akvora Technology Solutions in Hosur for web development, mobile apps, AI integration, cloud deployment, or SEO services. Call, WhatsApp, or send a project inquiry.',
+      keywords:
+        'contact akvora, akvora hosur phone, akvora email, start project akvora, web development inquiry hosur',
       url: '/contact'
     }
   };
@@ -194,7 +197,7 @@ function App({ initialSection }) {
           transition={pageTransition}
           className="min-h-screen flex flex-col"
         >
-          <Component />
+          <Component isStandalonePage />
         </motion.div>
       );
     }
@@ -205,18 +208,21 @@ function App({ initialSection }) {
     {
       '@context': 'https://schema.org',
       '@type': 'Organization',
-      name: 'Akvora',
+      name: BRAND_NAME,
+      alternateName: BRAND_FULL_NAME,
       url: SITE_URL,
       logo: `${SITE_URL}/transpareny_logo.png`,
       description:
-        'Akvora delivers cutting-edge technology solutions including full-stack development, AI integration, cloud deployment, and technical education.',
+        'Akvora Technology Solutions in Hosur delivers full-stack development, AI integration, cloud deployment, web & mobile applications, SEO services, and technical education.',
       email: 'contactakvora@gmail.com',
       telephone: ['+91-93619-92041', '+91-80569-63761'],
       address: {
         '@type': 'PostalAddress',
-        addressLocality: 'Hosur, Bangalore',
-        addressCountry: 'IN'
+        addressLocality: COMPANY_LOCATION.locality,
+        addressRegion: COMPANY_LOCATION.region,
+        addressCountry: COMPANY_LOCATION.country
       },
+      areaServed: ['Hosur', 'Bangalore', 'Tamil Nadu', 'Karnataka', 'India'],
       founder: foundersData.map((f) => ({
         '@type': 'Person',
         name: f.name,
@@ -232,8 +238,30 @@ function App({ initialSection }) {
     },
     {
       '@context': 'https://schema.org',
+      '@type': 'ProfessionalService',
+      name: BRAND_FULL_NAME,
+      image: `${SITE_URL}/transpareny_logo.png`,
+      url: SITE_URL,
+      email: 'contactakvora@gmail.com',
+      telephone: '+91-93619-92041',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: COMPANY_LOCATION.locality,
+        addressRegion: COMPANY_LOCATION.region,
+        addressCountry: COMPANY_LOCATION.country
+      },
+      areaServed: [
+        { '@type': 'City', name: 'Hosur' },
+        { '@type': 'City', name: 'Bangalore' },
+        { '@type': 'State', name: 'Tamil Nadu' },
+        { '@type': 'State', name: 'Karnataka' }
+      ]
+    },
+    {
+      '@context': 'https://schema.org',
       '@type': 'WebSite',
-      name: 'Akvora',
+      name: BRAND_NAME,
+      alternateName: BRAND_FULL_NAME,
       url: SITE_URL
     },
     {
@@ -244,7 +272,7 @@ function App({ initialSection }) {
       url: `${SITE_URL}${currentSeo.url === '/' ? '/' : currentSeo.url}`,
       isPartOf: {
         '@type': 'WebSite',
-        name: 'Akvora',
+        name: BRAND_NAME,
         url: SITE_URL
       }
     },
@@ -252,88 +280,14 @@ function App({ initialSection }) {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
       name: 'Akvora Services',
-      itemListElement: [
-        {
-          '@type': 'Service',
-          position: 1,
-          name: 'Full-Stack Development',
-          description:
-            'Responsive, scalable, and custom web & mobile applications tailored to your business needs.',
-          provider: { '@type': 'Organization', name: 'Akvora', url: SITE_URL }
-        },
-        {
-          '@type': 'Service',
-          position: 2,
-          name: 'AI Integration',
-          description:
-            'Intelligent automation, chatbots, and data-driven insights for better business decisions.',
-          provider: { '@type': 'Organization', name: 'Akvora', url: SITE_URL }
-        },
-        {
-          '@type': 'Service',
-          position: 3,
-          name: 'Deployment & Cloud',
-          description:
-            'Fast, secure, and scalable cloud infrastructure with CI/CD pipelines for seamless deployment.',
-          provider: { '@type': 'Organization', name: 'Akvora', url: SITE_URL }
-        },
-        {
-          '@type': 'Service',
-          position: 4,
-          name: 'Webinars, Seminars & Career Guidance',
-          description:
-            'Interactive learning sessions, expert talks, and personalized career guidance to help students and professionals achieve their goals.',
-          provider: { '@type': 'Organization', name: 'Akvora', url: SITE_URL }
-        },
-        {
-          '@type': 'Service',
-          position: 5,
-          name: 'Web Applications',
-          description:
-            'Custom, responsive websites and web platforms that streamline business operations and improve customer experience.',
-          provider: { '@type': 'Organization', name: 'Akvora', url: SITE_URL }
-        },
-        {
-          '@type': 'Service',
-          position: 6,
-          name: 'Mobile Apps',
-          description:
-            'Android and iOS apps that let customers access services and connect with the business on the go.',
-          provider: { '@type': 'Organization', name: 'Akvora', url: SITE_URL }
-        },
-        {
-          '@type': 'Service',
-          position: 7,
-          name: 'Google Indexing',
-          description:
-            'Technical setup and indexing improvements that help eligible website pages appear in Google Search.',
-          provider: { '@type': 'Organization', name: 'Akvora', url: SITE_URL }
-        },
-        {
-          '@type': 'Service',
-          position: 8,
-          name: 'Google Business Profile Setup',
-          description:
-            'Create and optimize a business profile so local customers can discover business information, location, hours and contact details on Google.',
-          provider: { '@type': 'Organization', name: 'Akvora', url: SITE_URL }
-        },
-        {
-          '@type': 'Service',
-          position: 9,
-          name: 'SEO',
-          description:
-            'Improve website structure, content and search visibility to attract relevant organic traffic over time.',
-          provider: { '@type': 'Organization', name: 'Akvora', url: SITE_URL }
-        },
-        {
-          '@type': 'Service',
-          position: 10,
-          name: 'Portfolio Websites',
-          description:
-            'Professional personal or business portfolios that showcase work, skills, projects and build credibility.',
-          provider: { '@type': 'Organization', name: 'Akvora', url: SITE_URL }
-        }
-      ]
+      itemListElement: servicesData.map((service, index) => ({
+        '@type': 'Service',
+        position: index + 1,
+        name: service.title,
+        description: service.shortDescription,
+        url: `${SITE_URL}/services/${service.slug}`,
+        provider: { '@type': 'Organization', name: BRAND_NAME, url: SITE_URL }
+      }))
     }
   ];
 
@@ -344,6 +298,11 @@ function App({ initialSection }) {
         description={currentSeo.description}
         keywords={currentSeo.keywords}
         url={currentSeo.url}
+        robots={
+          isNotFound
+            ? 'noindex, nofollow'
+            : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+        }
         structuredData={structuredData}
       />
 

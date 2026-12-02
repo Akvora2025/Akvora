@@ -35,10 +35,11 @@ const hasFormspreeErrors = (errors) => {
   return true;
 };
 
-const Contact = () => {
+const Contact = ({ isStandalonePage = false }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, threshold: 0.2 });
   const prefersReducedMotion = useReducedMotion();
+  const HeadingTag = isStandalonePage ? motion.h1 : motion.h2;
   const [state, handleSubmit, resetFormspree] = useForm('xjkagrvl');
 
   const awaitingResultRef = useRef(false);
@@ -311,12 +312,12 @@ const Contact = () => {
             </span>
           </motion.div> */}
 
-          <motion.h2
+          <HeadingTag
             variants={itemVariants}
             className="text-2xl sm:text-3xl font-bold mb-1.5"
           >
             Have an Idea? <span className="gradient-text">Let's Talk</span>
-          </motion.h2>
+          </HeadingTag>
 
           {/* <motion.p
             variants={itemVariants}

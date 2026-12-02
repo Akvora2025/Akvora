@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, useReducedMotion } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Github, Linkedin, ArrowRight } from 'lucide-react';
 
 const FounderCard = ({ founder, headingTag = 'h3' }) => {
@@ -116,9 +116,10 @@ const FounderCard = ({ founder, headingTag = 'h3' }) => {
             </a>
           </div>
 
-          <button
-            type="button"
+          <Link
+            to={`/founders/${founder.slug}`}
             onClick={(e) => {
+              e.preventDefault();
               e.stopPropagation();
               handleOpenProfile();
             }}
@@ -127,7 +128,7 @@ const FounderCard = ({ founder, headingTag = 'h3' }) => {
           >
             <span>View Full Profile</span>
             <ArrowRight className="w-4 h-4" />
-          </button>
+          </Link>
         </div>
       </motion.div>
 

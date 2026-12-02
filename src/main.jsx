@@ -5,6 +5,7 @@ import App from './App.jsx';
 import FoundersPage from './components/FoundersPage.jsx';
 import FounderProfilePage from './components/FounderProfilePage.jsx';
 import CEOPage from './components/CEOPage.jsx';
+import ServiceDetailPage from './components/ServiceDetailPage.jsx';
 import ScrollToTop from './components/ScrollToTop.jsx';
 import './index.css';
 
@@ -16,6 +17,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
         <Route path="/" element={<App initialSection="home" />} />
         <Route path="/about" element={<App initialSection="about" />} />
         <Route path="/services" element={<App initialSection="services" />} />
+        <Route path="/services/:slug" element={<ServiceDetailPage />} />
         <Route path="/contact" element={<App initialSection="contact" />} />
         <Route path="/founders" element={<FoundersPage />} />
         <Route path="/founders/aravind" element={<FounderProfilePage founderSlug="aravind" />} />
@@ -23,7 +25,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
         <Route path="/founders/aravind-k" element={<Navigate to="/founders/aravind" replace />} />
         <Route path="/founders/karthik-k" element={<Navigate to="/founders/karthik" replace />} />
         <Route path="/ceo" element={<CEOPage />} />
-        <Route path="*" element={<App initialSection="home" />} />
+        <Route path="*" element={<App initialSection="home" isNotFound />} />
       </Routes>
     </BrowserRouter>
   </React.StrictMode>

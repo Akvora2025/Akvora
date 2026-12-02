@@ -79,8 +79,9 @@ const CEOPage = ({ setActiveSection }) => {
     <div className="App bg-white min-h-screen">
       <SEO 
         title="Aravind K. - CEO of Akvora | AI & Technology Leader"
-        description="Meet Aravind K., the visionary CEO of Akvora. Expert in AI research, full-stack development, and strategic business leadership. Discover his approach to technology innovation."
+        description="Meet Aravind K., Founder & CEO of Akvora Technology Solutions in Hosur. Expert in AI research, full-stack development, and strategic business leadership."
         keywords="akvora ceo, aravind k ceo, akvora leadership, ai expert ceo, technology ceo, akvora founder, artificial intelligence leader"
+        ogType="profile"
         url="/ceo"
         structuredData={structuredData}
       />
@@ -142,7 +143,9 @@ const CEOPage = ({ setActiveSection }) => {
                     {ceo.image ? (
                       <img 
                         src={ceo.image} 
-                        alt={ceo.name}
+                        alt={`${ceo.name} - ${ceo.role} at Akvora`}
+                        width="128"
+                        height="128"
                         className="w-full h-full object-cover rounded-full"
                         onError={(e) => {
                           e.target.style.display = 'none';

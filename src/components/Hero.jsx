@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { ArrowRight, Sparkles, Zap, Cloud } from 'lucide-react';
 
-const Hero = ({ setActiveSection }) => {
+const Hero = () => {
   return (
     <section id="home" className="min-h-[calc(100dvh-var(--header-height))] flex items-center justify-center relative overflow-hidden bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 pt-[calc(var(--header-height)+1.25rem)] pb-12">
       {/* Background decorative elements */}
@@ -43,7 +44,7 @@ const Hero = ({ setActiveSection }) => {
               transition={{ duration: 0.5, delay: 0.2, ease: [0.4, 0.0, 0.2, 1] }}
               className="text-base md:text-lg text-gray-600 mb-6 max-w-xl mx-auto lg:mx-0"
             >
-              At Akvora, we help startups and enterprises accelerate growth with modern web solutions, AI-powered automation, and seamless cloud deployment.
+              At Akvora Technology Solutions in Hosur, we help startups and businesses across Hosur, Bangalore, and India accelerate growth with full-stack web &amp; mobile apps, AI integration, cloud deployment, and SEO services.
             </motion.p>
 
             {/* CTA Buttons */}
@@ -53,19 +54,19 @@ const Hero = ({ setActiveSection }) => {
               transition={{ duration: 0.5, delay: 0.25, ease: [0.4, 0.0, 0.2, 1] }}
               className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
             >
-              <button
-                onClick={() => setActiveSection && setActiveSection('contact')}
+              <Link
+                to="/contact"
                 className="bg-gradient-to-r from-tech-blue to-tech-purple text-white px-8 py-4 rounded-full font-semibold hover:shadow-xl transform hover:scale-105 transition-all duration-300 cursor-pointer inline-flex items-center justify-center space-x-2 neon-glow"
               >
                 <span>Start Your Project</span>
                 <ArrowRight className="w-5 h-5" />
-              </button>
-              <button
-                onClick={() => setActiveSection && setActiveSection('services')}
+              </Link>
+              <Link
+                to="/services"
                 className="border-2 border-gray-300 text-gray-700 px-8 py-4 rounded-full font-semibold hover:border-tech-blue hover:text-tech-blue transition-all duration-300 cursor-pointer inline-flex items-center justify-center"
               >
                 Services
-              </button>
+              </Link>
             </motion.div>
 
             {/* Stats */}

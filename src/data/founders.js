@@ -1,9 +1,16 @@
 export const SITE_URL = 'https://akvora.in';
+export const BRAND_NAME = 'Akvora';
+export const BRAND_FULL_NAME = 'Akvora Technology Solutions';
 
 export const COMPANY_LOCATION = {
-  label: 'Hosur, Bangalore',
-  fullLabel: 'Hosur, Bangalore, India',
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Hosur%2C+Bangalore'
+  locality: 'Hosur',
+  region: 'Tamil Nadu',
+  country: 'IN',
+  secondaryLocality: 'Bangalore',
+  secondaryRegion: 'Karnataka',
+  label: 'Hosur, Tamil Nadu',
+  fullLabel: 'Hosur, Tamil Nadu & Bangalore, India',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Hosur%2C+Tamil+Nadu%2C+India'
 };
 
 export const foundersData = [

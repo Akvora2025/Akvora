@@ -25,10 +25,12 @@ const Footer = () => {
 
   const footerLinks = {
     services: [
-      { name: 'Full-Stack Development', to: '/services' },
-      { name: 'AI Integration', to: '/services' },
-      { name: 'Cloud Deployment', to: '/services' },
-      { name: 'Consulting', to: '/contact' }
+      { name: 'Full-Stack Development', to: '/services/full-stack-development' },
+      { name: 'AI Integration', to: '/services/ai-integration' },
+      { name: 'Web Applications', to: '/services/web-applications' },
+      { name: 'Mobile Apps', to: '/services/mobile-apps' },
+      { name: 'SEO Services', to: '/services/seo' },
+      { name: 'All Services', to: '/services' }
     ],
     company: [
       { name: 'About Us', to: '/about' },

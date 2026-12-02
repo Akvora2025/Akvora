@@ -3,9 +3,10 @@ import { useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { Target, Users, Lightbulb, Award } from 'lucide-react';
 
-const About = () => {
+const About = ({ isStandalonePage = false }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, threshold: 0.2 });
+  const HeadingTag = isStandalonePage ? motion.h1 : motion.h2;
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -71,18 +72,18 @@ const About = () => {
             </span>
           </motion.div>
           
-          <motion.h2 
+          <HeadingTag 
             variants={itemVariants}
             className="text-3xl md:text-4xl font-bold mb-4"
           >
             Why Choose <span className="gradient-text">Akvora</span>?
-          </motion.h2>
+          </HeadingTag>
           
           <motion.p 
             variants={itemVariants}
             className="text-base md:text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed"
           >
-            Akvora is a technology solutions company that bridges innovation and execution. 
+            Akvora Technology Solutions is a technology solutions company based in Hosur, Tamil Nadu, serving businesses in Hosur, Bangalore, and across India. 
             Our mission is to deliver scalable, intelligent, and future-ready solutions that 
             empower businesses to grow in the digital age.
           </motion.p>

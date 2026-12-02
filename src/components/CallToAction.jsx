@@ -1,8 +1,9 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRight, Sparkles, CheckCircle, Star } from 'lucide-react';
 
-const CallToAction = ({ setActiveSection }) => {
+const CallToAction = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, threshold: 0.2 });
 
@@ -100,16 +101,19 @@ const CallToAction = ({ setActiveSection }) => {
               transition={{ duration: 0.8, delay: 0.8 }}
               className="flex flex-col sm:flex-row gap-4"
             >
-              <button
-                onClick={() => setActiveSection && setActiveSection('contact')}
+              <Link
+                to="/contact"
                 className="bg-gradient-to-r from-neon-green to-tech-green text-black px-8 py-4 rounded-full font-semibold hover:shadow-2xl hover:shadow-neon-green/25 transform hover:scale-105 transition-all duration-300 cursor-pointer inline-flex items-center justify-center space-x-2 neon-glow"
               >
                 <span>Get a Free Consultation</span>
                 <ArrowRight className="w-5 h-5" />
-              </button>
-              <button className="border-2 border-white/30 text-white px-8 py-4 rounded-full font-semibold hover:border-neon-green hover:text-neon-green transition-all duration-300 inline-flex items-center justify-center">
-                View Portfolio
-              </button>
+              </Link>
+              <Link
+                to="/services/portfolio-websites"
+                className="border-2 border-white/30 text-white px-8 py-4 rounded-full font-semibold hover:border-neon-green hover:text-neon-green transition-all duration-300 inline-flex items-center justify-center"
+              >
+                Portfolio Websites
+              </Link>
             </motion.div>
           </motion.div>
 
@@ -127,7 +131,7 @@ const CallToAction = ({ setActiveSection }) => {
                   <div className="w-20 h-20 bg-gradient-to-br from-neon-green to-tech-green rounded-2xl flex items-center justify-center mx-auto mb-6">
                     <Sparkles className="w-10 h-10 text-black" />
                   </div>
-                  <h4 className="text-xl font-bold mb-4">Start Your Project Today</h4>
+                  <h3 className="text-xl font-bold mb-4">Start Your Project Today</h3>
                   <p className="text-gray-300 leading-relaxed mb-6">
                     Be among the first to grow with us and shape the future with our innovative solutions.
                   </p>

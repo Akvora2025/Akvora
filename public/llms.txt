@@ -1,19 +1,31 @@
-# Akvora
+# Akvora Technology Solutions
 
-> Akvora is a technology solutions company delivering full-stack development, AI integration, cloud deployment, and technical education (webinars, seminars, and career guidance).
+> Akvora Technology Solutions is an IT services and technology solutions company based in Hosur, Tamil Nadu, India, serving clients in Hosur, Bangalore, and across India.
 
 ## Core Pages
 - [Home](https://akvora.in/): Overview of Akvora, services, leadership, and contact.
-- [About Us](https://akvora.in/about): Company mission, values, and digital transformation focus.
-- [Services](https://akvora.in/services): Full-Stack Development, AI Integration, Deployment & Cloud, and Webinars, Seminars & Career Guidance.
+- [About Us](https://akvora.in/about): Company mission, values, and digital transformation focus in Hosur & Bangalore.
+- [Services](https://akvora.in/services): Complete overview of all 10 technology and digital visibility services.
 - [Founders](https://akvora.in/founders): Meet the founders of Akvora — Aravind K. and Karthik K.
 - [Aravind K. — Founder & CEO](https://akvora.in/founders/aravind): Detailed profile of Aravind K., AI researcher and solutions engineer.
 - [Karthik K. — Founder & CTO](https://akvora.in/founders/karthik): Detailed profile of Karthik K., full-stack architect.
 - [CEO Leadership](https://akvora.in/ceo): Leadership overview for CEO Aravind K.
 - [Contact](https://akvora.in/contact): Project inquiry form and direct contact channels.
 
+## Services
+- [Full-Stack Development](https://akvora.in/services/full-stack-development): End-to-end frontend, backend, API, and database engineering.
+- [AI Integration](https://akvora.in/services/ai-integration): Custom AI chatbots, RAG assistants, and business workflow automation.
+- [Deployment & Cloud](https://akvora.in/services/deployment-and-cloud): Cloud infrastructure, CI/CD pipelines, and production monitoring.
+- [Webinars, Seminars & Career Guidance](https://akvora.in/services/webinars-seminars-career-guidance): Technical workshops, college seminars, and career mentorship.
+- [Web Applications](https://akvora.in/services/web-applications): Custom responsive websites and business web platforms.
+- [Mobile Apps](https://akvora.in/services/mobile-apps): Cross-platform Android and iOS mobile applications.
+- [Google Indexing](https://akvora.in/services/google-indexing): Technical search setup, sitemaps, canonicals, and Search Console diagnostics.
+- [Google Business Profile Setup](https://akvora.in/services/google-business-profile-setup): Local business profile creation and optimization for Google Search & Maps.
+- [SEO](https://akvora.in/services/seo): Local SEO, technical SEO, and on-page search optimization.
+- [Portfolio Websites](https://akvora.in/services/portfolio-websites): Personal, developer, and business portfolio websites.
+
 ## Contact
 - Email: contactakvora@gmail.com
 - Phone: +91 93619 92041, +91 80569 63761
-- Location: Hosur, Bangalore, India
+- Location: Hosur, Tamil Nadu (Serving Hosur, Bangalore & India)
 - LinkedIn: https://www.linkedin.com/company/akvora
