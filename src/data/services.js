@@ -296,7 +296,7 @@ export const servicesData = [
     seo: {
       title: 'Mobile App Development Company in Hosur | Android & iOS – Akvora',
       description:
-        'Custom Android and iOS mobile app development in Hosur and Bangalore by Akvora. Cross-platform mobile applications built for performance and customer engagement.',
+        'Custom Android and iOS mobile app development in Hosur and Bangalore by Akvora. Cross-platform apps built for high performance and user engagement.',
       keywords:
         'mobile app development company, android app development, ios app development, cross-platform application development, mobile app development hosur'
     },
@@ -411,7 +411,7 @@ export const servicesData = [
     seo: {
       title: 'Google Business Profile Setup & Optimization in Hosur | Akvora',
       description:
-        'Professional Google Business Profile setup and local visibility optimization in Hosur and Bangalore. Help local customers find your business on Google Search and Maps.',
+        'Google Business Profile setup and local visibility optimization in Hosur and Bangalore. Help local customers find your business on Google Search and Maps.',
       keywords:
         'google business profile setup, google business profile optimization, local business profile management, google maps business visibility, google business profile setup hosur'
     },
@@ -469,7 +469,7 @@ export const servicesData = [
     seo: {
       title: 'SEO Services in Hosur | Local & Technical SEO – Akvora',
       description:
-        'Ethical local SEO, technical SEO, and on-page optimization services in Hosur and Bangalore by Akvora. Improve search visibility and attract relevant organic traffic.',
+        'Ethical local SEO, technical SEO, and on-page optimization in Hosur and Bangalore by Akvora. Improve search rankings and attract relevant organic traffic.',
       keywords:
         'seo services, local seo company, technical seo, on-page seo, website seo optimization, seo services hosur, seo company in hosur'
     },
@@ -527,7 +527,7 @@ export const servicesData = [
     seo: {
       title: 'Portfolio Website Development in Hosur | Akvora',
       description:
-        'Custom personal, developer, and business portfolio website development in Hosur and Bangalore by Akvora. Showcase projects, skills, and build instant credibility.',
+        'Custom personal, developer, and business portfolio websites in Hosur and Bangalore by Akvora. Showcase your projects and build instant credibility.',
       keywords:
         'professional portfolio website development, personal portfolio website, developer portfolio website, business portfolio website, portfolio website development hosur'
     },

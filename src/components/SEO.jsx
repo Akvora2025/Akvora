@@ -4,7 +4,7 @@ import { SITE_URL } from '../data/founders';
 
 const SEO = ({
   title = 'Akvora | Technology Solutions, AI & Software Development in Hosur',
-  description = 'Akvora Technology Solutions in Hosur delivers full-stack development, AI integration, cloud deployment, web & mobile apps, and SEO services. Request a free consultation.',
+  description = 'Akvora Technology Solutions in Hosur offers full-stack development, AI integration, cloud deployment, web & mobile apps, and SEO. Free consultation.',
   keywords = 'akvora, akvora technology solutions, akvora technologies, akvora hosur, technology company in hosur, web development company in hosur, ai integration services hosur, seo services hosur',
   image = `${SITE_URL}/transpareny_logo.png`,
   ogType = 'website',

@@ -98,7 +98,7 @@ function App({ initialSection, isNotFound = false }) {
     home: {
       title: 'Akvora | Technology Solutions, AI & Software Development in Hosur',
       description:
-        'Akvora Technology Solutions in Hosur delivers full-stack development, AI integration, cloud deployment, web & mobile apps, and SEO services. Request a free consultation.',
+        'Akvora Technology Solutions in Hosur offers full-stack development, AI integration, cloud deployment, web & mobile apps, and SEO. Free consultation.',
       keywords:
         'akvora, akvora technology solutions, akvora technologies, akvora hosur, technology company in hosur, web development company in hosur, ai integration services hosur, seo services hosur, software development bangalore',
       url: '/'
@@ -106,7 +106,7 @@ function App({ initialSection, isNotFound = false }) {
     about: {
       title: 'About Akvora | Technology Solutions Company in Hosur & Bangalore',
       description:
-        'Learn about Akvora Technology Solutions in Hosur, Tamil Nadu. We bridge innovation and execution with full-stack, AI, cloud, and SEO services for growing businesses.',
+        'Learn about Akvora Technology Solutions in Hosur. We bridge innovation and execution with full-stack, AI, cloud, and SEO services for growing businesses.',
       keywords:
         'about akvora, akvora technology solutions, technology company in hosur, it company in hosur, akvora mission',
       url: '/about'
@@ -114,7 +114,7 @@ function App({ initialSection, isNotFound = false }) {
     services: {
       title: 'IT & Software Services in Hosur | Web, Mobile, AI & SEO – Akvora',
       description:
-        'Explore all 10 Akvora services: Full-Stack Development, AI Integration, Cloud Deployment, Web & Mobile Apps, SEO, Google Indexing, Google Business Profile Setup, and Portfolio Websites.',
+        'Explore Akvora services in Hosur: Full-Stack Development, AI Integration, Cloud Deployment, Web & Mobile Apps, SEO, Google Indexing, and Portfolio Websites.',
       keywords:
         'akvora services, web development company in hosur, ai development services hosur, mobile app development hosur, seo services hosur, cloud deployment services',
       url: '/services'
@@ -122,7 +122,7 @@ function App({ initialSection, isNotFound = false }) {
     contact: {
       title: 'Contact Akvora | Technology Solutions in Hosur & Bangalore',
       description:
-        'Contact Akvora Technology Solutions in Hosur for web development, mobile apps, AI integration, cloud deployment, or SEO services. Call, WhatsApp, or send a project inquiry.',
+        'Contact Akvora Technology Solutions in Hosur for web, mobile, AI, cloud, or SEO services. Call, WhatsApp, or send a project inquiry for a free consultation.',
       keywords:
         'contact akvora, akvora hosur phone, akvora email, start project akvora, web development inquiry hosur',
       url: '/contact'

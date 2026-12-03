@@ -68,7 +68,7 @@ const FounderProfilePage = ({ founderSlug }) => {
     <div className="App bg-white min-h-screen flex flex-col">
       <SEO
         title={`${founder.name} | ${founder.role} at Akvora Technology Solutions`}
-        description={`${founder.name} is ${founder.role} at Akvora Technology Solutions in Hosur. ${founder.bio}`}
+        description={`${founder.name}, ${founder.role} at Akvora in Hosur. ${founder.bio}`}
         keywords={`${founder.name}, ${founder.name} Akvora, Akvora ${founder.role}, Akvora Founders, ${founder.knowsAbout.join(', ')}`}
         image={imageUrl}
         ogType="profile"
