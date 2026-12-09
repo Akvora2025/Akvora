@@ -109,14 +109,23 @@
 
       gtag('config', 'G-8X4ES1F4BT');
     </script>
+
+    <!-- Critical base styles available before JS mounts -->
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #ffffff;
+        color: #0f172a;
+        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+    </style>
   </head>
   <body>
-    <div id="root">
-      <main>
-        <h1>Building Smarter Solutions with Full-Stack, AI &amp; Deployment</h1>
-        <p>Akvora Technology Solutions in Hosur offers full-stack development, AI integration, cloud deployment, web &amp; mobile apps, and SEO.</p>
-      </main>
-    </div>
+    <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

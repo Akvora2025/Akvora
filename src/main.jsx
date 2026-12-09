@@ -7,12 +7,19 @@ import FounderProfilePage from './components/FounderProfilePage.jsx';
 import CEOPage from './components/CEOPage.jsx';
 import ServiceDetailPage from './components/ServiceDetailPage.jsx';
 import ScrollToTop from './components/ScrollToTop.jsx';
+import ScrollProgressBar from './components/ScrollProgressBar.jsx';
+import FloatingSocialWidget from './components/FloatingSocialWidget.jsx';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter/latin-700.css';
 import './index.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <BrowserRouter>
       <ScrollToTop />
+      <ScrollProgressBar />
       <Routes>
         <Route path="/" element={<App initialSection="home" />} />
         <Route path="/about" element={<App initialSection="about" />} />
@@ -28,6 +35,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
         <Route path="/ceo" element={<CEOPage />} />
         <Route path="*" element={<App initialSection="home" isNotFound />} />
       </Routes>
+      <FloatingSocialWidget />
     </BrowserRouter>
   </React.StrictMode>
 );

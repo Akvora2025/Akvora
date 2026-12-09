@@ -5,17 +5,6 @@ import { ArrowRight, Sparkles, Zap, Cloud, GraduationCap } from 'lucide-react';
 const Hero = () => {
   const prefersReducedMotion = useReducedMotion();
 
-  const handleInternshipsClick = (e) => {
-    const internshipSection = document.getElementById('internships');
-    if (internshipSection) {
-      e.preventDefault();
-      internshipSection.scrollIntoView({
-        behavior: prefersReducedMotion ? 'auto' : 'smooth',
-        block: 'start'
-      });
-    }
-  };
-
   return (
     <section id="home" className="min-h-[calc(100dvh-var(--header-height))] flex items-center justify-center relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50/60 pt-[calc(var(--header-height)+1.25rem)] pb-12">
       {/* Background decorative elements */}
@@ -69,7 +58,6 @@ const Hero = () => {
             >
               <Link
                 to="/internships"
-                onClick={handleInternshipsClick}
                 data-testid="hero-internships-cta"
                 className="akvora-cta-border group w-full sm:w-auto cursor-pointer focus:outline-none focus:ring-2 focus:ring-tech-blue focus:ring-offset-2 motion-safe:hover:scale-[1.02]"
               >

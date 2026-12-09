@@ -119,7 +119,7 @@ const Internships = ({ isStandalonePage = false }) => {
           <div className="mb-3">
             <span className="inline-flex items-center gap-1.5 bg-gradient-to-r from-tech-blue to-tech-purple text-white px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
               <GraduationCap className="w-4 h-4" aria-hidden="true" />
-              <span>Paid Internship Training Programs</span>
+              <span>Internship Training Programs</span>
             </span>
           </div>
 

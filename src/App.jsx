@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 import { useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Hero from './components/Hero';
@@ -30,7 +30,6 @@ function App({ initialSection, isNotFound = false }) {
   };
 
   const [activeSection, setActiveSection] = useState(getDefaultSection());
-  const [isTransitioning, setIsTransitioning] = useState(false);
 
   useEffect(() => {
     const nextSection =
@@ -59,16 +58,8 @@ function App({ initialSection, isNotFound = false }) {
 
     if (section === activeSection) return;
 
-    setIsTransitioning(true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-
-    setTimeout(() => {
-      setActiveSection(section);
-    }, 50);
-
-    setTimeout(() => {
-      setIsTransitioning(false);
-    }, 350);
+    setActiveSection(section);
   };
 
   const sections = {
@@ -167,9 +158,9 @@ function App({ initialSection, isNotFound = false }) {
 
     if (showAll) {
       return (
-        <motion.div
+        <Motion.div
           key={activeSection}
-          initial="initial"
+          initial={false}
           animate="in"
           exit="out"
           variants={pageVariants}
@@ -179,34 +170,25 @@ function App({ initialSection, isNotFound = false }) {
           {components.map((Component, index) => {
             const isHero = Component === Hero;
             return (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.3,
-                  delay: index * 0.05,
-                  ease: [0.4, 0.0, 0.2, 1]
-                }}
-              >
+              <div key={index}>
                 {isHero || Component === CallToAction ? (
                   <Component setActiveSection={handleSectionChange} />
                 ) : (
                   <Component />
                 )}
-              </motion.div>
+              </div>
             );
           })}
-        </motion.div>
+        </Motion.div>
       );
     }
 
     const Component = components[0];
     if (Component) {
       return (
-        <motion.div
+        <Motion.div
           key={activeSection}
-          initial="initial"
+          initial={false}
           animate="in"
           exit="out"
           variants={pageVariants}
@@ -214,7 +196,7 @@ function App({ initialSection, isNotFound = false }) {
           className="min-h-screen flex flex-col"
         >
           <Component isStandalonePage />
-        </motion.div>
+        </Motion.div>
       );
     }
     return null;
@@ -322,11 +304,7 @@ function App({ initialSection, isNotFound = false }) {
         structuredData={structuredData}
       />
 
-      <Header
-        activeSection={activeSection}
-        setActiveSection={handleSectionChange}
-        isTransitioning={isTransitioning}
-      />
+      <Header activeSection={activeSection} />
       <main className="relative overflow-hidden">
         <AnimatePresence
           mode="wait"

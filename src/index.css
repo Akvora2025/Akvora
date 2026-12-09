@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
-
 @import "tailwindcss";
 
 @theme {
@@ -9,7 +7,7 @@
   --color-neon-green: #38BDF8;
   --color-neon-purple: #0284C7;
 
-  --font-family-sans: Inter, system-ui, -apple-system, sans-serif;
+  --font-family-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   --animate-float: float 6s ease-in-out infinite;
   --animate-glow: glow 2s ease-in-out infinite alternate;
@@ -45,7 +43,7 @@ html {
 
 body {
   margin: 0;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.6;
   color: #0F172A;
   background-color: #ffffff;
@@ -108,17 +106,18 @@ body {
 
 .akvora-cta-border {
   position: relative;
+  isolation: isolate;
   display: inline-flex;
-  padding: 2.5px;
+  padding: 3px;
   border-radius: 9999px;
   overflow: hidden;
-  background: linear-gradient(135deg, rgba(29, 78, 216, 0.25), rgba(56, 189, 248, 0.3), rgba(15, 23, 42, 0.2));
-  box-shadow: 0 4px 16px rgba(29, 78, 216, 0.14);
+  background: linear-gradient(135deg, rgba(29, 78, 216, 0.22), rgba(56, 189, 248, 0.28), rgba(29, 78, 216, 0.22));
+  box-shadow: 0 4px 18px rgba(29, 78, 216, 0.16), 0 0 12px rgba(56, 189, 248, 0.14);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .akvora-cta-border:hover {
-  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.25);
+  box-shadow: 0 8px 26px rgba(29, 78, 216, 0.24), 0 0 18px rgba(56, 189, 248, 0.24);
 }
 
 .akvora-cta-border::before {
@@ -126,19 +125,24 @@ body {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 240%;
+  z-index: 0;
+  width: 260%;
+  min-width: 320px;
   aspect-ratio: 1 / 1;
+  transform-origin: center center;
   background: conic-gradient(
     from 0deg,
-    transparent 0deg 205deg,
-    rgba(29, 78, 216, 0.38) 242deg,
-    #1D4ED8 275deg,
-    #38BDF8 308deg,
-    #0284C7 336deg,
-    rgba(15, 23, 42, 0.45) 352deg,
+    transparent 0deg 145deg,
+    rgba(29, 78, 216, 0.35) 185deg,
+    #1D4ED8 220deg,
+    #0284C7 255deg,
+    #38BDF8 290deg,
+    #0EA5E9 320deg,
+    #1D4ED8 345deg,
     transparent 360deg
   );
-  animation: akvora-border-spin 3s linear infinite;
+  animation: akvora-border-spin 2.8s linear infinite;
+  animation-play-state: running;
   will-change: transform;
   pointer-events: none;
 }
@@ -189,15 +193,31 @@ body {
   will-change: transform;
 }
 
+/* Gentle idle float for floating social buttons */
+@keyframes akvora-social-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.akvora-social-float {
+  animation: akvora-social-bob 3.4s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .akvora-cta-border::before {
     animation: none;
+    transform: translate(-50%, -50%);
     background: linear-gradient(135deg, #1D4ED8 0%, #38BDF8 50%, #0284C7 100%);
   }
 
   .akvora-icon-float,
   .akvora-icon-tilt,
-  .akvora-icon-sway {
+  .akvora-icon-sway,
+  .akvora-social-float {
     animation: none;
   }
 }
