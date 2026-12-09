@@ -34,6 +34,7 @@ const Footer = () => {
     ],
     company: [
       { name: 'About Us', to: '/about' },
+      { name: 'Internships', to: '/internships' },
       { name: 'Founders', to: '/founders' },
       { name: 'CEO', to: '/ceo' },
       { name: 'CTO', to: '/founders/karthik' },

@@ -5,6 +5,7 @@ import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
 import Services from './components/Services';
+import Internships from './components/Internships';
 import WhyChooseUs from './components/WhyChooseUs';
 import Founders from './components/Founders';
 import CallToAction from './components/CallToAction';
@@ -21,6 +22,7 @@ function App({ initialSection, isNotFound = false }) {
     if (initialSection) return initialSection;
     if (location.pathname === '/about') return 'about';
     if (location.pathname === '/services') return 'services';
+    if (location.pathname === '/internships') return 'internships';
     if (location.pathname === '/contact') return 'contact';
     if (location.pathname === '/founders') return 'founders';
     if (location.pathname === '/ceo') return 'ceo';
@@ -37,6 +39,8 @@ function App({ initialSection, isNotFound = false }) {
         ? 'about'
         : location.pathname === '/services'
         ? 'services'
+        : location.pathname === '/internships'
+        ? 'internships'
         : location.pathname === '/contact'
         ? 'contact'
         : location.pathname === '/founders'
@@ -69,7 +73,7 @@ function App({ initialSection, isNotFound = false }) {
 
   const sections = {
     home: {
-      components: [Hero, About, Services, WhyChooseUs, Founders, CallToAction, Contact],
+      components: [Hero, About, Services, Internships, WhyChooseUs, Founders, CallToAction, Contact],
       showAll: true
     },
     about: {
@@ -78,6 +82,10 @@ function App({ initialSection, isNotFound = false }) {
     },
     services: {
       components: [Services],
+      showAll: false
+    },
+    internships: {
+      components: [Internships],
       showAll: false
     },
     founders: {
@@ -118,6 +126,14 @@ function App({ initialSection, isNotFound = false }) {
       keywords:
         'akvora services, web development company in hosur, ai development services hosur, mobile app development hosur, seo services hosur, cloud deployment services',
       url: '/services'
+    },
+    internships: {
+      title: 'Internships in Hosur | AI, Python, Web & Digital Marketing – Akvora',
+      description:
+        'Apply for practical internship training programs at Akvora Technology Solutions across Python, AI, ML, GenAI, Full-Stack Web Development, and Digital Marketing.',
+      keywords:
+        'akvora internships, internship in hosur, ai internship, python internship, full stack web development internship, digital marketing internship',
+      url: '/internships'
     },
     contact: {
       title: 'Contact Akvora | Technology Solutions in Hosur & Bangalore',

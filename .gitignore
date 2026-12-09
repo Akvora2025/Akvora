@@ -1,3 +1,8 @@
 node_modules
+.vite
+.vercel
+.env
+.env.local
+.env.example
 README.md
 FOUNDERS_IMAGES_README.md

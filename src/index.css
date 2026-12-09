@@ -95,3 +95,109 @@ body {
 .neon-glow:hover {
   box-shadow: 0 8px 24px rgba(29, 78, 216, 0.32);
 }
+
+/* Continuous moving perimeter light border for Hero Internships CTA */
+@keyframes akvora-border-spin {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.akvora-cta-border {
+  position: relative;
+  display: inline-flex;
+  padding: 2.5px;
+  border-radius: 9999px;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(29, 78, 216, 0.25), rgba(56, 189, 248, 0.3), rgba(15, 23, 42, 0.2));
+  box-shadow: 0 4px 16px rgba(29, 78, 216, 0.14);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.akvora-cta-border:hover {
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.25);
+}
+
+.akvora-cta-border::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 240%;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 205deg,
+    rgba(29, 78, 216, 0.38) 242deg,
+    #1D4ED8 275deg,
+    #38BDF8 308deg,
+    #0284C7 336deg,
+    rgba(15, 23, 42, 0.45) 352deg,
+    transparent 360deg
+  );
+  animation: akvora-border-spin 3s linear infinite;
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* Restrained GPU animations for all 9 Internship Domain Card icons */
+@keyframes akvora-icon-float {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-3px) scale(1.06);
+  }
+}
+
+@keyframes akvora-icon-tilt {
+  0%, 100% {
+    transform: translateY(0px) rotate(-3deg) scale(1);
+  }
+  50% {
+    transform: translateY(-3.5px) rotate(3.5deg) scale(1.08);
+  }
+}
+
+@keyframes akvora-icon-sway {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  33% {
+    transform: translateY(-2.5px) rotate(4deg) scale(1.06);
+  }
+  66% {
+    transform: translateY(-1px) rotate(-3deg) scale(1.03);
+  }
+}
+
+.akvora-icon-float {
+  animation: akvora-icon-float 3.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.akvora-icon-tilt {
+  animation: akvora-icon-tilt 3.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.akvora-icon-sway {
+  animation: akvora-icon-sway 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .akvora-cta-border::before {
+    animation: none;
+    background: linear-gradient(135deg, #1D4ED8 0%, #38BDF8 50%, #0284C7 100%);
+  }
+
+  .akvora-icon-float,
+  .akvora-icon-tilt,
+  .akvora-icon-sway {
+    animation: none;
+  }
+}

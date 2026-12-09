@@ -18,6 +18,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
         <Route path="/about" element={<App initialSection="about" />} />
         <Route path="/services" element={<App initialSection="services" />} />
         <Route path="/services/:slug" element={<ServiceDetailPage />} />
+        <Route path="/internships" element={<App initialSection="internships" />} />
         <Route path="/contact" element={<App initialSection="contact" />} />
         <Route path="/founders" element={<FoundersPage />} />
         <Route path="/founders/aravind" element={<FounderProfilePage founderSlug="aravind" />} />

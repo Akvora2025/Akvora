@@ -5,7 +5,6 @@ To complete the Founders section, please add the following high-quality profile 
 ## Required Images:
 - `karthik.jpg` - Profile photo of Karthik R. (Co-Founder & CEO)
 - `aravind.jpg` - Profile photo of Aravind S. (Co-Founder & CTO)
-- `dushyanth.jpg` - Profile photo of Dushyanth M. (Co-Founder & COO)
 
 ## Image Requirements:
 - **Format**: JPG or PNG
@@ -22,12 +21,10 @@ The Founders component currently shows placeholder initials. Once you add the ac
 public/
 ├── images/
 │   ├── karthik.jpg
-│   ├── aravind.jpg
-│   └── dushyanth.jpg
+│   └── aravind.jpg
 └── vite.svg
 ```
 
 The images will be automatically loaded at:
 - `/images/karthik.jpg`
 - `/images/aravind.jpg`
-- `/images/dushyanth.jpg`
