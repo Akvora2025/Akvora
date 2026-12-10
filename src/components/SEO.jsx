@@ -1,11 +1,11 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { SITE_URL } from '../data/founders';
+import { SITE_URL, BRAND_FULL_NAME } from '../data/founders';
 
 const SEO = ({
-  title = 'Akvora | Technology Solutions, AI & Software Development in Hosur',
-  description = 'Akvora Technology Solutions in Hosur offers full-stack development, AI integration, cloud deployment, web & mobile apps, and SEO. Free consultation.',
-  keywords = 'akvora, akvora technology solutions, akvora technologies, akvora hosur, technology company in hosur, web development company in hosur, ai integration services hosur, seo services hosur',
+  title = BRAND_FULL_NAME,
+  description = 'Akvora Technology Solutions is a technology company in Hosur delivering full-stack development, AI solutions, web and mobile applications, cloud deployment and digital services.',
+  keywords = 'Akvora Technology Solutions, Akvora, Akvora Solutions, Akvora Technologies, Akvora Hosur, technology company in Hosur',
   image = `${SITE_URL}/transpareny_logo.png`,
   ogType = 'website',
   url = '',
@@ -32,6 +32,7 @@ const SEO = ({
     setMeta('meta[name="robots"]', 'content', robots);
 
     setMeta('meta[property="og:type"]', 'content', ogType);
+    setMeta('meta[property="og:site_name"]', 'content', BRAND_FULL_NAME);
     setMeta('meta[property="og:title"]', 'content', title);
     setMeta('meta[property="og:description"]', 'content', description);
     setMeta('meta[property="og:image"]', 'content', image);

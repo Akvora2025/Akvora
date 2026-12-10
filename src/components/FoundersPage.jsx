@@ -1,4 +1,4 @@
-import { motion, useInView } from 'framer-motion';
+import { motion as Motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ExternalLink } from 'lucide-react';
@@ -51,8 +51,9 @@ const FoundersPage = ({ setActiveSection }) => {
         sameAs: [founder.linkedin, founder.github],
         worksFor: {
           '@type': 'Organization',
-          name: 'Akvora',
-          url: SITE_URL
+          name: 'Akvora Technology Solutions',
+          alternateName: 'Akvora',
+          url: `${SITE_URL}/`
         }
       }))
     },
@@ -69,9 +70,9 @@ const FoundersPage = ({ setActiveSection }) => {
   return (
     <div className="App bg-white min-h-screen">
       <SEO 
-        title="Akvora Founders & Leadership Team | Meet Our Founders"
-        description="Discover the visionary founders of Akvora - Aravind K. (CEO) and Karthik K. (CTO). Experts in AI, full-stack development, and cloud deployment."
-        keywords="akvora founders, akvora leadership, akvora team, technology founders, ai experts, full stack developers, cloud deployment experts"
+        title="Leadership – Akvora Technology Solutions"
+        description="Meet the leadership team at Akvora Technology Solutions—Aravind K. (Founder & CEO) and Karthik K. (Founder & CTO)—driving AI, full-stack, and cloud innovation."
+        keywords="Akvora Technology Solutions founders, Akvora leadership, Aravind K, Karthik K, technology team Hosur"
         url="/founders"
         structuredData={structuredData}
       />
@@ -90,32 +91,32 @@ const FoundersPage = ({ setActiveSection }) => {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10" ref={ref}>
           {/* Compact Introductory Header */}
-          <motion.div
+          <Motion.div
             variants={containerVariants}
             initial="hidden"
             animate={isInView ? "visible" : "hidden"}
             className="text-center mb-6 lg:mb-7"
           >
-            <motion.div variants={itemVariants} className="mb-2">
+            <Motion.div variants={itemVariants} className="mb-2">
               <span className="inline-block bg-gradient-to-r from-tech-blue to-tech-purple text-white px-4 py-1 rounded-full text-xs font-semibold">
                 Meet the Team
               </span>
-            </motion.div>
+            </Motion.div>
             
-            <motion.h1 
+            <Motion.h1 
               variants={itemVariants}
               className="text-2xl sm:text-3xl font-bold mb-1.5"
             >
               Meet the <span className="gradient-text">Founders</span> of Akvora
-            </motion.h1>
+            </Motion.h1>
             
-            <motion.p 
+            <Motion.p 
               variants={itemVariants}
               className="text-xs sm:text-sm text-gray-600 max-w-xl mx-auto leading-relaxed"
             >
               The visionary leaders driving Akvora's innovation in full-stack development, AI integration, and cloud deployment.
-            </motion.p>
-          </motion.div>
+            </Motion.p>
+          </Motion.div>
 
           {/* Founders 3D Flip Grid */}
           <div className="grid md:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto mb-10">
@@ -125,7 +126,7 @@ const FoundersPage = ({ setActiveSection }) => {
           </div>
 
           {/* SEO Content Section */}
-          <motion.div
+          <Motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
             transition={{ duration: 0.8, delay: 0.6 }}
@@ -159,10 +160,10 @@ const FoundersPage = ({ setActiveSection }) => {
                 When you search for "akvora founders" or "akvora ceo", you're discovering the team that makes our exceptional service possible. Each founder brings unique skills and perspectives that contribute to our holistic approach to technology solutions.
               </p>
             </div>
-          </motion.div>
+          </Motion.div>
 
           {/* Bottom CTA */}
-          <motion.div
+          <Motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
             transition={{ duration: 0.8, delay: 0.6 }}
@@ -182,7 +183,7 @@ const FoundersPage = ({ setActiveSection }) => {
               <span>Contact Our Team</span>
               <ExternalLink className="w-4 h-4" />
             </Link>
-          </motion.div>
+          </Motion.div>
         </div>
       </section>
       

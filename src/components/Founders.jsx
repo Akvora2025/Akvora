@@ -1,6 +1,6 @@
-import { motion, useInView } from 'framer-motion';
+import { motion as Motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { foundersData } from '../data/founders';
 import FounderCard from './FounderCard';
@@ -8,16 +8,14 @@ import FounderCard from './FounderCard';
 const Founders = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, threshold: 0.2 });
-  const navigate = useNavigate();
   const location = useLocation();
 
-  const handleContactTeamClick = () => {
+  const handleContactTeamClick = (e) => {
     const contactEl = document.getElementById('contact');
     if (contactEl && (location.pathname === '/' || location.pathname === '/contact')) {
+      e.preventDefault();
       contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      return;
     }
-    navigate('/contact');
   };
 
   return (
@@ -33,7 +31,7 @@ const Founders = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10" ref={ref}>
         {/* Compact Header */}
-        <motion.div
+        <Motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.5 }}
@@ -52,7 +50,7 @@ const Founders = () => {
           <p className="text-sm sm:text-base text-gray-600 max-w-2xl mx-auto leading-relaxed">
             The visionaries driving Akvora's innovation and committed to delivering exceptional technology solutions.
           </p>
-        </motion.div>
+        </Motion.div>
 
         {/* Founders 3D Flip Grid */}
         <div className="grid md:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto mb-10">
@@ -62,7 +60,7 @@ const Founders = () => {
         </div>
 
         {/* Bottom CTA */}
-        <motion.div
+        <Motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6, delay: 0.2 }}
@@ -75,17 +73,24 @@ const Founders = () => {
             Our combined expertise in full-stack development, AI integration, and cloud deployment
             ensures your project is in capable hands.
           </p>
-          <motion.button
-            type="button"
-            onClick={handleContactTeamClick}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="bg-gradient-to-r from-tech-blue to-tech-purple text-white px-7 py-3 rounded-full text-sm sm:text-base font-semibold hover:shadow-lg transition-all duration-300 inline-flex items-center space-x-2 cursor-pointer neon-glow"
-          >
-            <span>Contact Our Team</span>
-            <ArrowRight className="w-4 h-4" />
-          </motion.button>
-        </motion.div>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+            <Link
+              to="/contact"
+              onClick={handleContactTeamClick}
+              className="bg-gradient-to-r from-tech-blue to-tech-purple text-white px-7 py-3 rounded-full text-sm sm:text-base font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300 inline-flex items-center space-x-2 cursor-pointer neon-glow"
+            >
+              <span>Contact Our Team</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              to="/founders"
+              className="border border-gray-300 text-gray-700 hover:border-tech-blue hover:text-tech-blue px-6 py-3 rounded-full text-sm sm:text-base font-semibold transition-all duration-300 inline-flex items-center space-x-2"
+            >
+              <span>View Leadership Team</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </Motion.div>
       </div>
     </section>
   );

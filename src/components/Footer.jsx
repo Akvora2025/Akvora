@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
 import { Instagram, Linkedin, MessageCircle, Mail, ArrowUp } from 'lucide-react';
 
@@ -63,7 +63,7 @@ const Footer = () => {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
             {/* Brand Section */}
             <div className="lg:col-span-2">
-              <motion.div
+              <Motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
@@ -97,7 +97,7 @@ const Footer = () => {
                   {socialLinks.map((social, index) => {
                     const Icon = social.icon;
                     return (
-                      <motion.a
+                      <Motion.a
                         key={index}
                         href={social.href}
                         target="_blank"
@@ -108,16 +108,16 @@ const Footer = () => {
                         className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-gradient-to-r hover:from-tech-blue hover:to-tech-purple transition-all duration-300"
                       >
                         <Icon className="w-5 h-5" />
-                      </motion.a>
+                      </Motion.a>
                     );
                   })}
                 </div>
-              </motion.div>
+              </Motion.div>
             </div>
 
             {/* Services Links */}
             <div>
-              <motion.div
+              <Motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.1 }}
@@ -137,12 +137,12 @@ const Footer = () => {
                     </li>
                   ))}
                 </ul>
-              </motion.div>
+              </Motion.div>
             </div>
 
             {/* Company Links */}
             <div>
-              <motion.div
+              <Motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
@@ -162,7 +162,7 @@ const Footer = () => {
                     </li>
                   ))}
                 </ul>
-              </motion.div>
+              </Motion.div>
             </div>
           </div>
         </div>
@@ -170,15 +170,15 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="border-t border-gray-800 py-5">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-3 md:space-y-0">
-            <motion.p
+            <Motion.p
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.3 }}
               viewport={{ once: true }}
               className="text-gray-400 text-sm"
             >
-              © {currentYear} Akvora. All rights reserved.
-            </motion.p>
+              © {currentYear} Akvora Technology Solutions. All rights reserved.
+            </Motion.p>
 
             <div className="flex items-center space-x-6">
               <Link
@@ -190,7 +190,7 @@ const Footer = () => {
               </Link>
 
               {/* Back to Top Button */}
-              <motion.button
+              <Motion.button
                 type="button"
                 onClick={scrollToTop}
                 whileHover={{ scale: 1.1, y: -2 }}
@@ -199,7 +199,7 @@ const Footer = () => {
                 aria-label="Back to top"
               >
                 <ArrowUp className="w-4 h-4" />
-              </motion.button>
+              </Motion.button>
             </div>
           </div>
         </div>

@@ -95,43 +95,43 @@ function App({ initialSection, isNotFound = false }) {
 
   const seoBySection = {
     home: {
-      title: 'Akvora | Technology Solutions, AI & Software Development in Hosur',
+      title: 'Akvora Technology Solutions',
       description:
-        'Akvora Technology Solutions in Hosur offers full-stack development, AI integration, cloud deployment, web & mobile apps, and SEO. Free consultation.',
+        'Akvora Technology Solutions is a technology company in Hosur delivering full-stack development, AI solutions, web and mobile applications, cloud deployment and digital services.',
       keywords:
-        'akvora, akvora technology solutions, akvora technologies, akvora hosur, technology company in hosur, web development company in hosur, ai integration services hosur, seo services hosur, software development bangalore',
+        'Akvora Technology Solutions, Akvora, Akvora Solutions, Akvora Technologies, Akvora Hosur, technology company in Hosur',
       url: '/'
     },
     about: {
-      title: 'About Akvora | Technology Solutions Company in Hosur & Bangalore',
+      title: 'About Akvora Technology Solutions',
       description:
-        'Learn about Akvora Technology Solutions in Hosur. We bridge innovation and execution with full-stack, AI, cloud, and SEO services for growing businesses.',
+        'Learn about Akvora Technology Solutions in Hosur, Tamil Nadu—our mission, engineering standards, and digital transformation expertise across India.',
       keywords:
-        'about akvora, akvora technology solutions, technology company in hosur, it company in hosur, akvora mission',
+        'about Akvora Technology Solutions, Akvora Hosur, IT company in Hosur, software engineering Hosur',
       url: '/about'
     },
     services: {
-      title: 'IT & Software Services in Hosur | Web, Mobile, AI & SEO – Akvora',
+      title: 'Technology Services – Akvora',
       description:
-        'Explore Akvora services in Hosur: Full-Stack Development, AI Integration, Cloud Deployment, Web & Mobile Apps, SEO, Google Indexing, and Portfolio Websites.',
+        'Explore full-stack web development, mobile apps, AI integration, cloud deployment, and SEO services from Akvora Technology Solutions in Hosur and Bangalore.',
       keywords:
-        'akvora services, web development company in hosur, ai development services hosur, mobile app development hosur, seo services hosur, cloud deployment services',
+        'Akvora services, web development Hosur, AI integration services, mobile apps, cloud deployment, SEO services Hosur',
       url: '/services'
     },
     internships: {
-      title: 'Internships in Hosur | AI, Python, Web & Digital Marketing – Akvora',
+      title: 'Internship Programs – Akvora',
       description:
-        'Apply for practical internship training programs at Akvora Technology Solutions across Python, AI, ML, GenAI, Full-Stack Web Development, and Digital Marketing.',
+        'Apply for remote internship training programs at Akvora Technology Solutions across Python, AI, ML, GenAI, Full-Stack Web Development, and Digital Marketing.',
       keywords:
-        'akvora internships, internship in hosur, ai internship, python internship, full stack web development internship, digital marketing internship',
+        'Akvora internships, internship programs, Python AI internship, full-stack web internship, digital marketing internship',
       url: '/internships'
     },
     contact: {
-      title: 'Contact Akvora | Technology Solutions in Hosur & Bangalore',
+      title: 'Contact Akvora Technology Solutions',
       description:
-        'Contact Akvora Technology Solutions in Hosur for web, mobile, AI, cloud, or SEO services. Call, WhatsApp, or send a project inquiry for a free consultation.',
+        'Contact Akvora Technology Solutions in Hosur for full-stack software, AI integration, cloud deployment, or SEO services and request a free consultation.',
       keywords:
-        'contact akvora, akvora hosur phone, akvora email, start project akvora, web development inquiry hosur',
+        'contact Akvora Technology Solutions, Akvora Hosur phone, Akvora email, software development inquiry Hosur',
       url: '/contact'
     }
   };
@@ -202,91 +202,111 @@ function App({ initialSection, isNotFound = false }) {
     return null;
   };
 
-  const structuredData = [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Organization',
-      name: BRAND_NAME,
-      alternateName: BRAND_FULL_NAME,
-      url: SITE_URL,
-      logo: `${SITE_URL}/transpareny_logo.png`,
-      description:
-        'Akvora Technology Solutions in Hosur delivers full-stack development, AI integration, cloud deployment, web & mobile applications, SEO services, and technical education.',
-      email: 'contactakvora@gmail.com',
-      telephone: ['+91-93619-92041', '+91-80569-63761'],
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: COMPANY_LOCATION.locality,
-        addressRegion: COMPANY_LOCATION.region,
-        addressCountry: COMPANY_LOCATION.country
-      },
-      areaServed: ['Hosur', 'Bangalore', 'Tamil Nadu', 'Karnataka', 'India'],
-      founder: foundersData.map((f) => ({
-        '@type': 'Person',
-        name: f.name,
-        jobTitle: f.role,
-        url: `${SITE_URL}/founders/${f.slug}`,
-        sameAs: [f.linkedin, f.github]
-      })),
-      sameAs: [
-        'https://www.linkedin.com/company/akvora',
-        'https://www.instagram.com/akvora_solutions/',
-        'https://whatsapp.com/channel/0029VbBeQ8n65yDKjr7Q703r'
-      ]
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'ProfessionalService',
-      name: BRAND_FULL_NAME,
-      image: `${SITE_URL}/transpareny_logo.png`,
-      url: SITE_URL,
-      email: 'contactakvora@gmail.com',
+  const currentPageUrl = `${SITE_URL}${currentSeo.url === '/' ? '/' : currentSeo.url}`;
+
+  const websiteSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: BRAND_FULL_NAME,
+    alternateName: BRAND_NAME,
+    url: `${SITE_URL}/`
+  };
+
+  const organizationSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: BRAND_FULL_NAME,
+    alternateName: BRAND_NAME,
+    url: `${SITE_URL}/`,
+    logo: `${SITE_URL}/transpareny_logo.png`,
+    description:
+      'Akvora Technology Solutions is a technology company in Hosur delivering full-stack development, AI solutions, web and mobile applications, cloud deployment and digital services.',
+    email: 'contactakvora@gmail.com',
+    telephone: ['+91-93619-92041', '+91-80569-63761'],
+    contactPoint: {
+      '@type': 'ContactPoint',
       telephone: '+91-93619-92041',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: COMPANY_LOCATION.locality,
-        addressRegion: COMPANY_LOCATION.region,
-        addressCountry: COMPANY_LOCATION.country
-      },
-      areaServed: [
-        { '@type': 'City', name: 'Hosur' },
-        { '@type': 'City', name: 'Bangalore' },
-        { '@type': 'State', name: 'Tamil Nadu' },
-        { '@type': 'State', name: 'Karnataka' }
-      ]
+      email: 'contactakvora@gmail.com',
+      contactType: 'customer support',
+      areaServed: 'IN'
     },
-    {
-      '@context': 'https://schema.org',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: COMPANY_LOCATION.locality,
+      addressRegion: COMPANY_LOCATION.region,
+      addressCountry: COMPANY_LOCATION.country
+    },
+    areaServed: ['Hosur', 'Bangalore', 'Tamil Nadu', 'Karnataka', 'India'],
+    founder: foundersData.map((f) => ({
+      '@type': 'Person',
+      name: f.name,
+      jobTitle: f.role,
+      url: `${SITE_URL}/founders/${f.slug}`,
+      sameAs: [f.linkedin, f.github]
+    })),
+    sameAs: [
+      'https://www.linkedin.com/company/akvora',
+      'https://www.instagram.com/akvora_solutions/',
+      'https://whatsapp.com/channel/0029VbBeQ8n65yDKjr7Q703r'
+    ]
+  };
+
+  const webPageSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: currentSeo.title,
+    description: currentSeo.description,
+    url: currentPageUrl,
+    isPartOf: {
       '@type': 'WebSite',
-      name: BRAND_NAME,
-      alternateName: BRAND_FULL_NAME,
-      url: SITE_URL
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'WebPage',
-      name: currentSeo.title,
-      description: currentSeo.description,
-      url: `${SITE_URL}${currentSeo.url === '/' ? '/' : currentSeo.url}`,
-      isPartOf: {
-        '@type': 'WebSite',
-        name: BRAND_NAME,
-        url: SITE_URL
-      }
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'ItemList',
-      name: 'Akvora Services',
-      itemListElement: servicesData.map((service, index) => ({
-        '@type': 'Service',
-        position: index + 1,
-        name: service.title,
-        description: service.shortDescription,
-        url: `${SITE_URL}/services/${service.slug}`,
-        provider: { '@type': 'Organization', name: BRAND_NAME, url: SITE_URL }
-      }))
+      name: BRAND_FULL_NAME,
+      url: `${SITE_URL}/`
     }
+  };
+
+  const servicesItemListSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Akvora Technology Solutions Services',
+    itemListElement: servicesData.map((service, index) => ({
+      '@type': 'Service',
+      position: index + 1,
+      name: service.title,
+      description: service.shortDescription,
+      url: `${SITE_URL}/services/${service.slug}`,
+      provider: { '@type': 'Organization', name: BRAND_FULL_NAME, url: `${SITE_URL}/` }
+    }))
+  };
+
+  const breadcrumbLabels = {
+    about: 'About Us',
+    services: 'Services',
+    internships: 'Internships',
+    contact: 'Contact Us'
+  };
+
+  const structuredData = [
+    websiteSchema,
+    organizationSchema,
+    webPageSchema,
+    ...(activeSection === 'home' || activeSection === 'services' ? [servicesItemListSchema] : []),
+    ...(breadcrumbLabels[activeSection]
+      ? [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: breadcrumbLabels[activeSection],
+                item: currentPageUrl
+              }
+            ]
+          }
+        ]
+      : [])
   ];
 
   return (

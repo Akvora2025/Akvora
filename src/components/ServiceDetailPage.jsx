@@ -92,9 +92,9 @@ const ServiceDetailPage = () => {
       url: serviceUrl,
       provider: {
         '@type': 'Organization',
-        name: BRAND_NAME,
-        alternateName: BRAND_FULL_NAME,
-        url: SITE_URL,
+        name: BRAND_FULL_NAME,
+        alternateName: BRAND_NAME,
+        url: `${SITE_URL}/`,
         address: {
           '@type': 'PostalAddress',
           addressLocality: COMPANY_LOCATION.locality,
@@ -118,8 +118,8 @@ const ServiceDetailPage = () => {
       url: serviceUrl,
       isPartOf: {
         '@type': 'WebSite',
-        name: BRAND_NAME,
-        url: SITE_URL
+        name: BRAND_FULL_NAME,
+        url: `${SITE_URL}/`
       }
     },
     {

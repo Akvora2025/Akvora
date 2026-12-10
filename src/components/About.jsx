@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { Target, Users, Lightbulb, Award } from 'lucide-react';
+import { Target, Users, Lightbulb, Award, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const About = ({ isStandalonePage = false }) => {
   const ref = useRef(null);
@@ -112,10 +113,22 @@ const About = ({ isStandalonePage = false }) => {
             
             <motion.p 
               variants={itemVariants}
-              className="text-gray-600 mb-8 leading-relaxed"
+              className="text-gray-600 mb-6 leading-relaxed"
             >
-              At Akvora, we combine technical expertise with business acumen to deliver solutions that not only meet your current needs but also position you for future growth. From concept to deployment, we're with you every step of the way.
+              At Akvora Technology Solutions, we combine technical expertise with business acumen to deliver solutions that not only meet your current needs but also position you for future growth. From concept to deployment, we're with you every step of the way.
             </motion.p>
+
+            {!isStandalonePage && (
+              <div className="mb-8">
+                <Link
+                  to="/about"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-tech-blue hover:text-tech-purple transition-colors duration-200 group"
+                >
+                  <span>More About Akvora Technology Solutions</span>
+                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                </Link>
+              </div>
+            )}
 
             <motion.div 
               variants={itemVariants}

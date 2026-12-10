@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
@@ -53,8 +53,9 @@ const CEOPage = ({ setActiveSection }) => {
       "jobTitle": aravind.role,
       "worksFor": {
         "@type": "Organization",
-        "name": "Akvora",
-        "url": SITE_URL
+        "name": "Akvora Technology Solutions",
+        "alternateName": "Akvora",
+        "url": `${SITE_URL}/`
       },
       "description": aravind.bio,
       "image": `${SITE_URL}${aravind.image}`,
@@ -100,36 +101,36 @@ const CEOPage = ({ setActiveSection }) => {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10" ref={ref}>
           {/* Header */}
-          <motion.div
+          <Motion.div
             variants={containerVariants}
             initial="hidden"
             animate={isInView ? "visible" : "hidden"}
             className="text-center mb-16"
           >
-            <motion.div variants={itemVariants} className="mb-4">
+            <Motion.div variants={itemVariants} className="mb-4">
               <span className="inline-block bg-gradient-to-r from-tech-blue to-tech-purple text-white px-6 py-2 rounded-full text-sm font-semibold">
                 Leadership
               </span>
-            </motion.div>
+            </Motion.div>
             
-            <motion.h1 
+            <Motion.h1 
               variants={itemVariants}
               className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6"
             >
               Aravind K. - <span className="gradient-text">CEO</span> of Akvora
-            </motion.h1>
+            </Motion.h1>
             
-            <motion.p 
+            <Motion.p 
               variants={itemVariants}
               className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed"
             >
               Meet Aravind K., the visionary CEO driving Akvora's innovation in technology solutions. 
               Expert in AI research and full-stack development with a passion for solving real-world problems.
-            </motion.p>
-          </motion.div>
+            </Motion.p>
+          </Motion.div>
 
           {/* CEO Profile */}
-          <motion.div
+          <Motion.div
             variants={containerVariants}
             initial="hidden"
             animate={isInView ? "visible" : "hidden"}
@@ -177,7 +178,7 @@ const CEOPage = ({ setActiveSection }) => {
 
               {/* Social Links */}
               <div className="flex justify-center space-x-4 mb-10">
-                <motion.a
+                <Motion.a
                   href={ceo.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -186,8 +187,8 @@ const CEOPage = ({ setActiveSection }) => {
                   className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all duration-300 group/social"
                 >
                   <Linkedin className="w-6 h-6" />
-                </motion.a>
-                <motion.a
+                </Motion.a>
+                <Motion.a
                   href={ceo.github}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -196,7 +197,7 @@ const CEOPage = ({ setActiveSection }) => {
                   className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center hover:bg-gray-900 hover:text-white transition-all duration-300 group/social"
                 >
                   <Github className="w-6 h-6" />
-                </motion.a>
+                </Motion.a>
               </div>
 
               {/* Detailed Bio */}
@@ -223,10 +224,10 @@ const CEOPage = ({ setActiveSection }) => {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </Motion.div>
 
           {/* SEO Content Section */}
-          <motion.div
+          <Motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
             transition={{ duration: 0.8, delay: 0.6 }}
@@ -258,10 +259,10 @@ const CEOPage = ({ setActiveSection }) => {
                 Whether users search for "akvora ceo" or "akvora founders", they're discovering the leadership that drives our commitment to excellence. Aravind's combination of technical expertise, business insight, and visionary leadership makes him a standout figure in the technology industry.
               </p>
             </div>
-          </motion.div>
+          </Motion.div>
 
           {/* Bottom CTA */}
-          <motion.div
+          <Motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
             transition={{ duration: 0.8, delay: 0.6 }}
@@ -281,7 +282,7 @@ const CEOPage = ({ setActiveSection }) => {
               <span>Contact Akvora Leadership</span>
               <ExternalLink className="w-4 h-4" />
             </Link>
-          </motion.div>
+          </Motion.div>
         </div>
       </section>
       

@@ -1,4 +1,4 @@
-import{a as s}from"./react-vendor-vPVcu_YM.js";/**
+import{a as s}from"./react-vendor-CsbA-hup.js";/**
  * @license lucide-react v0.544.0 - ISC
  *
  * This source code is licensed under the ISC license.

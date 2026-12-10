@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Github, Linkedin, CheckCircle2 } from 'lucide-react';
 import Header from './Header';
 import Footer from './Footer';
@@ -31,8 +31,9 @@ const FounderProfilePage = ({ founderSlug }) => {
         url: profileUrl,
         worksFor: {
           '@type': 'Organization',
-          name: 'Akvora',
-          url: SITE_URL
+          name: 'Akvora Technology Solutions',
+          alternateName: 'Akvora',
+          url: `${SITE_URL}/`
         },
         knowsAbout: founder.knowsAbout,
         sameAs: [founder.linkedin, founder.github]
@@ -104,7 +105,7 @@ const FounderProfilePage = ({ founderSlug }) => {
           </div>
 
           {/* Full-Page Profile Card */}
-          <motion.article
+          <Motion.article
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35 }}
@@ -209,7 +210,7 @@ const FounderProfilePage = ({ founderSlug }) => {
                 </div>
               </div>
             </div>
-          </motion.article>
+          </Motion.article>
         </div>
       </main>
 

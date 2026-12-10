@@ -1,6 +1,6 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion as Motion, useReducedMotion } from 'framer-motion';
 import { useRef, useState, useEffect } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import {
   Code2,
   Bot,
@@ -32,7 +32,6 @@ const ICON_MAP = {
 const Services = ({ isStandalonePage = false }) => {
   const sectionRef = useRef(null);
   const gridRef = useRef(null);
-  const navigate = useNavigate();
   const location = useLocation();
   const prefersReducedMotion = useReducedMotion();
 
@@ -59,13 +58,12 @@ const Services = ({ isStandalonePage = false }) => {
     return () => observer.disconnect();
   }, [prefersReducedMotion]);
 
-  const handleConsultationClick = () => {
+  const handleConsultationClick = (e) => {
     const contactEl = document.getElementById('contact');
     if (contactEl && (location.pathname === '/' || location.pathname === '/contact')) {
+      e.preventDefault();
       contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      return;
     }
-    navigate('/contact');
   };
 
   const services = servicesData;
@@ -101,7 +99,7 @@ const Services = ({ isStandalonePage = false }) => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Compact Header */}
-        <motion.div
+        <Motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
@@ -121,7 +119,7 @@ const Services = ({ isStandalonePage = false }) => {
           <p className="text-sm sm:text-base text-gray-600 max-w-2xl mx-auto leading-relaxed">
             From concept to deployment in Hosur and Bangalore, we provide end-to-end technology solutions that drive business growth and innovation.
           </p>
-        </motion.div>
+        </Motion.div>
 
         {/* Services Falling Cards Grid */}
         <div
@@ -138,7 +136,7 @@ const Services = ({ isStandalonePage = false }) => {
               index % 2 === 0 ? 'from-tech-blue to-blue-500' : 'from-cyan-400 to-teal-500';
 
             return (
-              <motion.div
+              <Motion.div
                 key={service.slug}
                 data-testid={`service-card-${index}`}
                 initial={getFallingPose(index)}
@@ -190,13 +188,13 @@ const Services = ({ isStandalonePage = false }) => {
                   {/* Hover gradient overlay */}
                   <div className="absolute inset-0 bg-gradient-to-br from-white/0 via-white/5 to-white/10 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
                 </Link>
-              </motion.div>
+              </Motion.div>
             );
           })}
         </div>
 
         {/* Bottom CTA Section */}
-        <motion.div
+        <Motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
@@ -209,17 +207,15 @@ const Services = ({ isStandalonePage = false }) => {
           <p className="text-sm md:text-base opacity-90 mb-4 max-w-2xl mx-auto">
             Let's discuss how our comprehensive tech solutions can accelerate your growth and innovation.
           </p>
-          <motion.button
-            type="button"
+          <Link
+            to="/contact"
             onClick={handleConsultationClick}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="bg-white text-tech-blue px-7 py-3 rounded-full text-sm font-semibold hover:shadow-xl transition-all duration-300 inline-flex items-center space-x-2 cursor-pointer"
+            className="bg-white text-tech-blue px-7 py-3 rounded-full text-sm font-semibold hover:shadow-xl hover:scale-105 transition-all duration-300 inline-flex items-center space-x-2 cursor-pointer"
           >
             <span>Get a Free Consultation</span>
             <ArrowRight className="w-4 h-4" />
-          </motion.button>
-        </motion.div>
+          </Link>
+        </Motion.div>
       </div>
     </section>
   );
