@@ -7,7 +7,7 @@ import {
   Bot,
   Brain,
   Layers,
-  MessageSquareCode,
+  Smartphone,
   Code2,
   Megaphone,
   ArrowRight,
@@ -25,7 +25,7 @@ const DOMAIN_ICON_MAP = {
   Bot,
   Brain,
   Layers,
-  MessageSquareCode,
+  Smartphone,
   Code2,
   Megaphone
 };

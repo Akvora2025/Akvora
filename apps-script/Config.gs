@@ -50,7 +50,7 @@ var AKVORA_CONFIG = {
     'AI Agents & RAG',
     'Deep Learning & NLP',
     'Python Data Analytics',
-    'AI App Development (FastAPI/Streamlit)',
+    'App Development (Android & iOS)',
     'Full-Stack Web Development',
     'Digital Marketing'
   ],

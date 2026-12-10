@@ -53,12 +53,12 @@ export const INTERNSHIP_DOMAINS = [
       'Analyze structured datasets, uncover patterns, and present actionable insights using Python analytics tools.'
   },
   {
-    id: 'ai-app-development-fastapi-streamlit',
-    title: 'AI App Development (FastAPI/Streamlit)',
-    iconName: 'MessageSquareCode',
-    category: 'AI Engineering',
+    id: 'app-development-android-ios',
+    title: 'App Development (Android & iOS)',
+    iconName: 'Smartphone',
+    category: 'Mobile Engineering',
     description:
-      'Package AI models into responsive APIs and interactive web interfaces with FastAPI and Streamlit.'
+      'Build responsive Android and iOS mobile applications with modern UI design, API integration, and real-world workflows.'
   },
   {
     id: 'full-stack-web-development',
