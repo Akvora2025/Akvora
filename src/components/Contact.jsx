@@ -238,8 +238,8 @@ const Contact = ({ isStandalonePage = false }) => {
     {
       icon: Mail,
       title: 'Email Us',
-      value: 'contactakvora@gmail.com',
-      href: 'mailto:contactakvora@gmail.com',
+      value: 'hello@akvora.in',
+      href: 'mailto:hello@akvora.in',
       description: 'Send us an email anytime!'
     },
     {

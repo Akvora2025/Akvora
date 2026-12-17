@@ -46,7 +46,7 @@ const Footer = () => {
     { icon: Instagram, href: 'https://www.instagram.com/akvora_solutions/?igsh=dnJ1M3JrZWhidTFn#', label: 'Instagram' },
     { icon: Linkedin, href: 'https://linkedin.com/company/akvora', label: 'LinkedIn' },
     { icon: MessageCircle, href: 'https://whatsapp.com/channel/0029VbBeQ8n65yDKjr7Q703r', label: 'WhatsApp' },
-    { icon: Mail, href: 'mailto:contactakvora@gmail.com', label: 'Email' }
+    { icon: Mail, href: 'mailto:hello@akvora.in', label: 'Email' }
   ];
 
   return (

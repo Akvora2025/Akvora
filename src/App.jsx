@@ -221,12 +221,12 @@ function App({ initialSection, isNotFound = false }) {
     logo: `${SITE_URL}/transpareny_logo.png`,
     description:
       'Akvora Technology Solutions is a technology company in Hosur delivering full-stack development, AI solutions, web and mobile applications, cloud deployment and digital services.',
-    email: 'contactakvora@gmail.com',
+    email: 'hello@akvora.in',
     telephone: ['+91-93619-92041', '+91-80569-63761'],
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: '+91-93619-92041',
-      email: 'contactakvora@gmail.com',
+      email: 'hello@akvora.in',
       contactType: 'customer support',
       areaServed: 'IN'
     },
